@@ -1,0 +1,251 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Add a title in English or Arabic."
+msgstr "أضف عنوانًا بالإنجليزية أو العربية."
+
+msgid "All categories"
+msgstr "كل التصنيفات"
+
+msgid "All types"
+msgstr "كل الأنواع"
+
+msgid "Alt text is required for images."
+msgstr "النص البديل مطلوب للصور."
+
+msgid "Article"
+msgstr "مقال"
+
+msgid ""
+"Articles, videos and audio on laboratory tests, written for patients and for"
+" scientists."
+msgstr ""
+"مقالات ومقاطع فيديو وصوتيات عن التحاليل الطبية، مكتوبة للمرضى وللمتخصصين."
+
+msgid "Ask an administrator for editing permission."
+msgstr "اطلب من المسؤول صلاحية التعديل."
+
+msgid "Audience"
+msgstr "الجمهور"
+
+msgid "Audio"
+msgstr "صوت"
+
+msgid "Audio file is larger than %(mb)s MB."
+msgstr "حجم الملف الصوتي أكبر من %(mb)s ميغابايت."
+
+msgid "Audio posts need an audio file."
+msgstr "المنشورات الصوتية تحتاج إلى ملف صوتي."
+
+msgid "Browse the library"
+msgstr "تصفح المكتبة"
+
+msgid "Bullet list (one item per line)"
+msgstr "قائمة نقطية (عنصر في كل سطر)"
+
+msgid "Category"
+msgstr "التصنيف"
+
+msgid "Content blocks"
+msgstr "كتل المحتوى"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Delete this post"
+msgstr "احذف هذا المنشور"
+
+msgid "Deleted."
+msgstr "تم الحذف."
+
+msgid "Describe the cover image for screen readers."
+msgstr "صف صورة الغلاف لقارئات الشاشة."
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid ""
+"Drag to see how a result sits against a reference range. Example range only;"
+" ranges differ by lab, age and sex."
+msgstr ""
+"اسحب لترى موقع النتيجة من المدى المرجعي. المدى هنا مثال فقط، وتختلف المدايات"
+" حسب المختبر والعمر والجنس."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit post"
+msgstr "تعديل المنشور"
+
+msgid "Everyone"
+msgstr "للجميع"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "General readers"
+msgstr "القراء العاديون"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Hemoglobin value"
+msgstr "قيمة الهيموغلوبين"
+
+msgid "Image"
+msgstr "صورة"
+
+msgid "Image blocks need an image."
+msgstr "كتل الصور تحتاج إلى صورة."
+
+msgid "Image is larger than %(mb)s MB."
+msgstr "حجم الصورة أكبر من %(mb)s ميغابايت."
+
+msgid "Images"
+msgstr "صور"
+
+msgid "LabNotes"
+msgstr "لاب نوتس"
+
+msgid "Latest"
+msgstr "الأحدث"
+
+msgid "Library"
+msgstr "المكتبة"
+
+msgid "Main"
+msgstr "الرئيسية"
+
+msgid ""
+"Medical laboratory tests explained in plain language and in scientific "
+"detail."
+msgstr "شرح التحاليل الطبية بلغة مبسطة وبتفصيل علمي."
+
+msgid "New post"
+msgstr "منشور جديد"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No posts yet. Create your first one."
+msgstr "لا توجد منشورات بعد. أنشئ أول منشور."
+
+msgid "No posts yet. Staff can add the first one from the dashboard."
+msgstr "لا توجد منشورات بعد. يمكن للفريق إضافة أول منشور من لوحة التحكم."
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "Nothing matches these filters. Clear a filter to see more."
+msgstr "لا شيء يطابق هذه التصفية. أزل مرشحًا لعرض المزيد."
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "Paragraph"
+msgstr "فقرة"
+
+msgid "Plain language"
+msgstr "لغة مبسطة"
+
+msgid "Post"
+msgstr "منشور"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Quote"
+msgstr "اقتباس"
+
+msgid "Reading level"
+msgstr "مستوى القراءة"
+
+msgid "References"
+msgstr "المراجع"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Saved."
+msgstr "تم الحفظ."
+
+msgid "Scientific"
+msgstr "علمي"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+msgid "Staff sign in"
+msgstr "دخول الفريق"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "This block needs text in English or Arabic."
+msgstr "هذه الكتلة تحتاج إلى نص بالإنجليزية أو العربية."
+
+msgid "This file does not look like audio."
+msgstr "لا يبدو أن هذا الملف صوتي."
+
+msgid ""
+"This site is for education. It does not replace advice from your doctor or "
+"laboratory."
+msgstr "هذا الموقع للتثقيف ولا يغني عن استشارة طبيبك أو مختبرك."
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Transcript"
+msgstr "النص المكتوب"
+
+msgid "Try it: hemoglobin"
+msgstr "جرّب: الهيموغلوبين"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Upload a JPG, PNG, WebP or GIF image."
+msgstr "ارفع صورة بصيغة JPG أو PNG أو WebP أو GIF."
+
+msgid "Upload an MP3, OGG, WAV, FLAC or M4A file."
+msgstr "ارفع ملفًا بصيغة MP3 أو OGG أو WAV أو FLAC أو M4A."
+
+msgid "Use an https YouTube or Vimeo link."
+msgstr "استخدم رابط https من يوتيوب أو فيميو."
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Video posts need a YouTube or Vimeo link."
+msgstr "منشورات الفيديو تحتاج إلى رابط يوتيوب أو فيميو."
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "You can't edit this post"
+msgstr "لا يمكنك تعديل هذا المنشور"
+
+msgid "Your lab result, explained."
+msgstr "نتيجة تحليلك، مشروحة."
+
+msgid "above range"
+msgstr "أعلى من المدى"
+
+msgid "below range"
+msgstr "أقل من المدى"
+
+msgid "within range"
+msgstr "ضمن المدى"

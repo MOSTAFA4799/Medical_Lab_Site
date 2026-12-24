@@ -89,3 +89,10 @@ class BlockAudienceTests(Base):
         p = self.make("x", status="pub", published_at=timezone.now())
         PostBlock.objects.create(post=p, block_type="paragraph", text_en="<script>alert(1)</script>")
         self.assertNotIn("<script>alert(1)", self.client.get("/en/library/x/").content.decode())
+
+
+class ArabicUiTests(TestCase):
+    def test_arabic_page_is_rtl_and_translated(self):
+        html = self.client.get("/ar/").content.decode()
+        self.assertIn('dir="rtl"', html)
+        self.assertIn("تصفح المكتبة", html)
