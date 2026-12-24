@@ -2,7 +2,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 
-from .models import Category, Post
+from .models import Category, LabTest, Post
 
 
 def post_list(request):
@@ -32,3 +32,17 @@ def post_detail(request, slug):
         slug=slug,
     )
     return render(request, "library/detail.html", {"post": post})
+
+
+def test_list(request):
+    q = request.GET.get("q", "").strip()[:100]
+    tests = LabTest.objects.filter(is_published=True)
+    if q:
+        tests = tests.filter(Q(name_en__icontains=q) | Q(name_ar__icontains=q) | Q(specimen__icontains=q))
+    return render(request, "library/test_list.html", {"tests": tests, "q": q})
+
+
+def test_detail(request, slug):
+    test = get_object_or_404(LabTest.objects.prefetch_related("related_posts"), slug=slug, is_published=True)
+    related = test.related_posts.published()
+    return render(request, "library/test_detail.html", {"test": test, "related": related})

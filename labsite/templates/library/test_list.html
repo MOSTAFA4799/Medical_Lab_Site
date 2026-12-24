@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Lab tests" %} · LabNotes{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <h1 class="text-3xl font-bold text-hema-dark">{% trans "Lab tests" %}</h1>
+  <form method="get" class="mt-6" role="search"><input name="q" value="{{ q }}" type="search" placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}" class="rounded border border-line px-3 py-2"></form>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for t in tests %}<li><a href="{{ t.get_absolute_url }}" class="block rounded-lg border border-line bg-white p-4 hover:bg-glass">
+    <h2 class="font-semibold">{{ t.name }}</h2><p class="text-sm text-ink-soft">{{ t.specimen }}</p>
+    <p class="mt-2 text-sm">{{ t.ref_low|floatformat:"-2" }}–{{ t.ref_high|floatformat:"-2" }} {{ t.unit }}</p></a></li>
+  {% empty %}<li class="text-ink-soft">{% trans "No tests found. Try a different search." %}</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

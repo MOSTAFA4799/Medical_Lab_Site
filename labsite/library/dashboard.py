@@ -1,16 +1,34 @@
 """Staff-only content dashboard. Every view requires an active staff user."""
 
+from functools import wraps
+from urllib.parse import quote
+
 from django import forms
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.forms import inlineformset_factory
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from .models import Post, PostBlock, Reference
+from .models import LabTest, Post, PostBlock, Reference
 
-staff_required = staff_member_required(login_url="accounts:login")
+_staff = staff_member_required(login_url="accounts:login")
+
+
+def staff_required(view):
+    """Active staff, and (unless disabled) signed in with a one-time code from an authenticator app."""
+
+    @_staff
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if settings.REQUIRE_STAFF_2FA and not request.user.is_verified():
+            return redirect(f"{reverse('accounts:otp')}?next={quote(request.get_full_path())}")
+        return view(request, *args, **kwargs)
+
+    return wrapped
 
 
 class PostForm(forms.ModelForm):
@@ -68,3 +86,26 @@ def post_delete(request, pk):
     post.delete()
     messages.success(request, _("Deleted."))
     return redirect("dashboard:home")
+
+
+class LabTestForm(forms.ModelForm):
+    class Meta:
+        model = LabTest
+        fields = ["slug", "name_en", "name_ar", "specimen", "unit", "ref_low", "ref_high", "scale_min", "scale_max",
+                  "range_note", "preparation_en", "preparation_ar", "meaning_en", "meaning_ar", "related_posts", "is_published"]
+
+
+@staff_required
+def test_list(request):
+    return render(request, "dashboard/test_list.html", {"tests": LabTest.objects.all()})
+
+
+@staff_required
+def test_edit(request, pk=None):
+    obj = get_object_or_404(LabTest, pk=pk) if pk else None
+    form = LabTestForm(request.POST or None, instance=obj)
+    if request.method == "POST" and form.is_valid():
+        saved = form.save()
+        messages.success(request, _("Saved."))
+        return redirect("dashboard:test_edit", pk=saved.pk)
+    return render(request, "dashboard/test_form.html", {"form": form, "obj": obj})

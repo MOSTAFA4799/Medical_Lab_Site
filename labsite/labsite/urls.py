@@ -4,12 +4,16 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
+from django_otp.admin import OTPAdminSite
 from django.contrib.sitemaps.views import sitemap
 from django.http import HttpResponse
 from django.urls import include, path
 
 from library.sitemaps import PostSitemap
 from . import views
+
+if settings.REQUIRE_STAFF_2FA:
+    admin.site.__class__ = OTPAdminSite  # admin login also asks for the 6-digit code
 
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),

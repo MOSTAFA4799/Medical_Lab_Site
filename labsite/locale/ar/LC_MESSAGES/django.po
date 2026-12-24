@@ -249,3 +249,61 @@ msgstr "أقل من المدى"
 
 msgid "within range"
 msgstr "ضمن المدى"
+
+msgid "Lab tests"
+msgstr "التحاليل الطبية"
+
+msgid "New test"
+msgstr "تحليل جديد"
+
+msgid "Edit test"
+msgstr "تعديل التحليل"
+
+msgid "Specimen"
+msgstr "العينة"
+
+msgid "Reference range"
+msgstr "المدى المرجعي"
+
+msgid "Your result"
+msgstr "نتيجتك"
+
+msgid "How to prepare"
+msgstr "كيفية التحضير"
+
+msgid "What your result can mean"
+msgstr "ماذا قد تعني نتيجتك"
+
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+msgid "No tests found. Try a different search."
+msgstr "لم يُعثر على تحاليل. جرّب بحثًا آخر."
+
+msgid "No tests yet. Create your first one."
+msgstr "لا توجد تحاليل بعد. أنشئ أول تحليل."
+
+msgid "Set up two-step sign-in"
+msgstr "إعداد التحقق بخطوتين"
+
+msgid "Enter your code"
+msgstr "أدخل الرمز"
+
+msgid ""
+"Scan this with an authenticator app, then enter the 6-digit code it shows."
+msgstr "امسح هذا الرمز بتطبيق المصادقة ثم أدخل الرمز المكوّن من 6 أرقام."
+
+msgid "QR code for your authenticator app"
+msgstr "رمز QR لتطبيق المصادقة"
+
+msgid "Open your authenticator app and enter the 6-digit code."
+msgstr "افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام."
+
+msgid "6-digit code"
+msgstr "الرمز المكوّن من 6 أرقام"
+
+msgid "Verify"
+msgstr "تحقق"
+
+msgid "That code is not valid. Check the time on your phone and try again."
+msgstr "الرمز غير صحيح. تحقق من وقت هاتفك وحاول مجددًا."

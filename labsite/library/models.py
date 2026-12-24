@@ -216,3 +216,54 @@ class Reference(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.authors})"
+
+
+class LabTest(BilingualMixin, models.Model):
+    """Glossary entry for one laboratory test, with a reference range for the range strip."""
+
+    slug = models.SlugField(unique=True)
+    name_en = models.CharField(max_length=150, blank=True)
+    name_ar = models.CharField(max_length=150, blank=True)
+    specimen = models.CharField(max_length=100, blank=True, help_text="e.g. Whole blood (EDTA)")
+    unit = models.CharField(max_length=30)
+    ref_low = models.DecimalField(max_digits=10, decimal_places=3)
+    ref_high = models.DecimalField(max_digits=10, decimal_places=3)
+    scale_min = models.DecimalField(max_digits=10, decimal_places=3, help_text="Left end of the range strip")
+    scale_max = models.DecimalField(max_digits=10, decimal_places=3, help_text="Right end of the range strip")
+    range_note = models.CharField(max_length=250, blank=True, help_text="e.g. Adult women; ranges differ by lab")
+    preparation_en = models.TextField(blank=True)
+    preparation_ar = models.TextField(blank=True)
+    meaning_en = models.TextField(blank=True, help_text="What high or low values can mean")
+    meaning_ar = models.TextField(blank=True)
+    is_published = models.BooleanField(default=False)
+    related_posts = models.ManyToManyField(Post, blank=True, related_name="lab_tests")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["name_en", "name_ar"]
+        constraints = [
+            models.CheckConstraint(condition=Q(ref_low__lt=models.F("ref_high")), name="labtest_range_ordered"),
+            models.CheckConstraint(
+                condition=Q(scale_min__lt=models.F("scale_max")) & Q(scale_min__lte=models.F("ref_low")) & Q(scale_max__gte=models.F("ref_high")),
+                name="labtest_scale_covers_range",
+            ),
+            models.CheckConstraint(condition=~Q(name_en="") | ~Q(name_ar=""), name="labtest_has_name"),
+        ]
+
+    def __str__(self):
+        return self.name or self.slug
+
+    @property
+    def name(self):
+        return self.bi("name")
+
+    @property
+    def preparation(self):
+        return self.bi("preparation")
+
+    @property
+    def meaning(self):
+        return self.bi("meaning")
+
+    def get_absolute_url(self):
+        return reverse("library:test_detail", kwargs={"slug": self.slug})

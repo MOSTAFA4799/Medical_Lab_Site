@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Post, PostBlock, Reference, Tag
+from .models import Category, LabTest, Post, PostBlock, Reference, Tag
 
 
 class BlockInline(admin.StackedInline):
@@ -29,3 +29,11 @@ class PostAdmin(admin.ModelAdmin):
 
 admin.site.register(Category, admin.ModelAdmin)
 admin.site.register(Tag, admin.ModelAdmin)
+
+
+@admin.register(LabTest)
+class LabTestAdmin(admin.ModelAdmin):
+    list_display = ("slug", "name_en", "name_ar", "unit", "is_published")
+    search_fields = ("name_en", "name_ar", "slug")
+    prepopulated_fields = {"slug": ("name_en",)}
+    filter_horizontal = ("related_posts",)

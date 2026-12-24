@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}<div class="mx-auto max-w-3xl px-4 py-10">
+  <h1 class="text-3xl font-bold text-hema-dark">{% if obj %}{% trans "Edit test" %}{% else %}{% trans "New test" %}{% endif %}</h1>
+  <form method="post" class="mt-6 grid gap-4 sm:grid-cols-2 [&_input:not([type=checkbox])]:w-full [&_input:not([type=checkbox])]:rounded [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-line [&_input:not([type=checkbox])]:px-3 [&_input:not([type=checkbox])]:py-2 [&_textarea]:w-full [&_textarea]:rounded [&_textarea]:border [&_textarea]:border-line [&_textarea]:p-2 [&_select]:w-full [&_select]:border [&_select]:border-line">{% csrf_token %}
+    {{ form.non_field_errors }}{% for f in form %}<div><label class="block text-sm font-medium" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+    <div class="sm:col-span-2"><button class="rounded bg-hema px-6 py-2.5 text-white">{% trans "Save" %}</button></div>
+  </form></div>{% endblock %}

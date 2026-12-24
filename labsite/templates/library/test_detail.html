@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block title %}{{ test.name }} · LabNotes{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 py-10">
+  <h1 class="text-4xl font-bold text-hema-dark">{{ test.name }}</h1>
+  {% if test.specimen %}<p class="mt-2 text-ink-soft">{% trans "Specimen" %}: {{ test.specimen }}</p>{% endif %}
+  <div class="mt-8 rounded-lg border border-line bg-white p-6" data-range data-min="{{ test.scale_min|stringformat:'s' }}" data-max="{{ test.scale_max|stringformat:'s' }}" data-lo="{{ test.ref_low|stringformat:'s' }}" data-hi="{{ test.ref_high|stringformat:'s' }}" data-start="{{ test.ref_low|stringformat:'s' }}" data-unit="{{ test.unit }}" data-step="0.1" data-low="{% trans 'below range' %}" data-high="{% trans 'above range' %}" data-ok="{% trans 'within range' %}">
+    <p class="font-semibold">{% trans "Reference range" %}: {{ test.ref_low|floatformat:"-2" }}–{{ test.ref_high|floatformat:"-2" }} {{ test.unit }}</p>
+    {% if test.range_note %}<p class="text-sm text-ink-soft mb-5">{{ test.range_note }}</p>{% endif %}
+    <div class="range"><div class="range-normal"></div><div class="range-marker"></div></div>
+    <input type="range" class="mt-5 w-full accent-[#3f2a7a]" aria-label="{% trans 'Your result' %}">
+    <p class="mt-2 font-semibold" data-readout aria-live="polite"></p>
+  </div>
+  <div class="prose-lab mt-8">
+    {% if test.preparation %}<h2>{% trans "How to prepare" %}</h2><p class="whitespace-pre-line">{{ test.preparation }}</p>{% endif %}
+    {% if test.meaning %}<h2>{% trans "What your result can mean" %}</h2><p class="whitespace-pre-line">{{ test.meaning }}</p>{% endif %}
+  </div>
+  {% if related %}<h2 class="mt-10 text-xl font-semibold">{% trans "Read more" %}</h2><div class="mt-4">{% include "library/_grid.html" with posts=related %}</div>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/range-strip.js' %}" defer></script>{% endblock %}

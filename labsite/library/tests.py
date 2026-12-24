@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from django.db import IntegrityError, transaction
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -41,6 +41,7 @@ class VisibilityTests(Base):
         self.assertContains(self.client.get("/ar/library/t/"), "Hemoglobin")
 
 
+@override_settings(REQUIRE_STAFF_2FA=False)
 class DashboardTests(Base):
     def test_anonymous_and_non_staff_are_redirected(self):
         self.assertEqual(self.client.get("/en/dashboard/").status_code, 302)
@@ -96,3 +97,50 @@ class ArabicUiTests(TestCase):
         html = self.client.get("/ar/").content.decode()
         self.assertIn('dir="rtl"', html)
         self.assertIn("تصفح المكتبة", html)
+
+
+class TwoFactorTests(Base):
+    def test_staff_without_code_is_sent_to_otp(self):
+        self.client.force_login(self.staff)
+        r = self.client.get("/en/dashboard/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/accounts/otp/", r["Location"])
+
+    def test_otp_setup_page_shows_qr_and_rejects_bad_code(self):
+        self.client.force_login(self.staff)
+        r = self.client.get("/en/accounts/otp/")
+        self.assertContains(r, "data:image/svg+xml;base64")
+        r = self.client.post("/en/accounts/otp/", {"code": "000000"})
+        self.assertContains(r, "not valid")
+
+    def test_valid_code_unlocks_dashboard(self):
+        from django_otp.oath import TOTP
+        from django_otp.plugins.otp_totp.models import TOTPDevice
+        self.client.force_login(self.staff)
+        self.client.get("/en/accounts/otp/")
+        dev = TOTPDevice.objects.get(user=self.staff)
+        code = "%06d" % TOTP(dev.bin_key, dev.step, dev.t0, dev.digits).token()
+        self.assertEqual(self.client.post("/en/accounts/otp/", {"code": code}).status_code, 302)
+        self.assertEqual(self.client.get("/en/dashboard/").status_code, 200)
+
+    def test_open_redirect_is_blocked(self):
+        from django_otp.oath import TOTP
+        from django_otp.plugins.otp_totp.models import TOTPDevice
+        self.client.force_login(self.staff)
+        self.client.get("/en/accounts/otp/")
+        dev = TOTPDevice.objects.get(user=self.staff)
+        code = "%06d" % TOTP(dev.bin_key, dev.step, dev.t0, dev.digits).token()
+        r = self.client.post("/en/accounts/otp/", {"code": code, "next": "https://evil.com/x"})
+        self.assertEqual(r["Location"], "/en/dashboard/")
+
+
+class LabTestTests(Base):
+    def test_published_test_page_and_constraint(self):
+        from decimal import Decimal
+        from .models import LabTest
+        t = LabTest.objects.create(slug="hb", name_en="Hemoglobin", unit="g/dL", ref_low=Decimal("12"), ref_high=Decimal("16"), scale_min=Decimal("6"), scale_max=Decimal("20"), is_published=True)
+        LabTest.objects.create(slug="x", name_en="Hidden", unit="u", ref_low=1, ref_high=2, scale_min=0, scale_max=3)
+        self.assertContains(self.client.get("/en/library/tests/hb/"), 'data-lo="12.000"')
+        self.assertEqual(self.client.get("/en/library/tests/x/").status_code, 404)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            LabTest.objects.create(slug="bad", name_en="Bad", unit="u", ref_low=5, ref_high=2, scale_min=0, scale_max=9)
