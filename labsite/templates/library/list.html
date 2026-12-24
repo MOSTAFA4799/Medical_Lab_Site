@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Library" %} · LabNotes{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <h1 class="text-3xl font-bold text-hema-dark">{% trans "Library" %}</h1>
+  <form method="get" class="mt-6 flex flex-wrap gap-3" role="search">
+    <input name="q" value="{{ f.q }}" type="search" placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}" class="rounded border border-line px-3 py-2">
+    <select name="type" aria-label="{% trans 'Type' %}" class="rounded border border-line px-3 py-2">
+      <option value="">{% trans "All types" %}</option>
+      {% for v, l in kinds %}<option value="{{ v }}" {% if f.type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+    <select name="audience" aria-label="{% trans 'Audience' %}" class="rounded border border-line px-3 py-2">
+      <option value="">{% trans "Everyone" %}</option>
+      <option value="general" {% if f.audience == "general" %}selected{% endif %}>{% trans "General readers" %}</option>
+      <option value="scientific" {% if f.audience == "scientific" %}selected{% endif %}>{% trans "Scientific" %}</option>
+    </select>
+    <select name="category" aria-label="{% trans 'Category' %}" class="rounded border border-line px-3 py-2">
+      <option value="">{% trans "All categories" %}</option>
+      {% for c in categories %}<option value="{{ c.slug }}" {% if f.category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <button class="rounded bg-hema px-4 py-2 text-white">{% trans "Filter" %}</button>
+  </form>
+  <div class="mt-8">
+    {% if page.object_list %}{% include "library/_grid.html" with posts=page.object_list %}
+    {% else %}<p class="text-ink-soft">{% trans "Nothing matches these filters. Clear a filter to see more." %}</p>{% endif %}
+  </div>
+  {% if page.has_other_pages %}
+  <nav class="mt-8 flex gap-4" aria-label="{% trans 'Pages' %}">
+    {% if page.has_previous %}<a class="text-hema" href="?{% if f.q %}q={{ f.q|urlencode }}&{% endif %}page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+    {% if page.has_next %}<a class="text-hema" href="?{% if f.q %}q={{ f.q|urlencode }}&{% endif %}page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+  </nav>{% endif %}
+</div>
+{% endblock %}

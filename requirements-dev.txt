@@ -1,2 +1,5 @@
 -r requirements.txt
-ruff==...
+pytailwindcss
+coverage
+ruff
+pip-audit

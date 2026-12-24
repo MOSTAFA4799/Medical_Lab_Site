@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@source "../templates";
+@source "../library";
+
+/* Brand tokens: histology stains and serum, set for this site only. */
+@theme {
+  --color-glass: #f2f6f7;
+  --color-ink: #12222b;
+  --color-ink-soft: #4a5b66;
+  --color-hema: #3f2a7a;
+  --color-hema-dark: #2d1d5a;
+  --color-eosin: #e0507a;
+  --color-serum: #e9b949;
+  --color-line: #d5dee2;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", "Noto Sans Arabic", "Tahoma", sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  body { @apply bg-glass text-ink font-sans antialiased; }
+  :focus-visible { outline: 3px solid var(--color-hema); outline-offset: 2px; }
+}
+
+/* Reading column */
+.prose-lab { @apply font-serif text-[1.125rem] leading-8 max-w-[68ch]; }
+.prose-lab h2 { @apply font-sans text-2xl font-semibold mt-10 mb-3 text-hema-dark; }
+.prose-lab p { @apply my-4; }
+.prose-lab ul { @apply my-4 list-disc ps-6; }
+.prose-lab blockquote { @apply my-6 border-s-4 border-hema ps-4 italic; }
+
+/* Reference range strip */
+.range { @apply relative h-3 rounded-full bg-line; }
+.range-normal { @apply absolute inset-y-0 rounded-full bg-serum; }
+.range-marker { @apply absolute -top-1.5 h-6 w-1.5 rounded bg-hema transition-all duration-700; }
+
+@media (prefers-reduced-motion: reduce) { .range-marker { transition: none; } }

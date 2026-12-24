@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-14 grid gap-10 md:grid-cols-2 items-center">
+  <div>
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight text-hema-dark">{% trans "Your lab result, explained." %}</h1>
+    <p class="mt-4 text-lg text-ink-soft max-w-[48ch]">{% trans "Articles, videos and audio on laboratory tests, written for patients and for scientists." %}</p>
+    <a href="{% url 'library:list' %}" class="mt-6 inline-block rounded bg-hema px-5 py-3 font-medium text-white hover:bg-hema-dark">{% trans "Browse the library" %}</a>
+  </div>
+  <div class="rounded-lg border border-line bg-white p-6" data-range data-min="8" data-max="20" data-lo="12" data-hi="16" data-start="14" data-unit="g/dL" data-low="{% trans 'below range' %}" data-high="{% trans 'above range' %}" data-ok="{% trans 'within range' %}">
+    <p class="font-semibold">{% trans "Try it: hemoglobin" %}</p>
+    <p class="text-sm text-ink-soft mb-6">{% trans "Drag to see how a result sits against a reference range. Example range only; ranges differ by lab, age and sex." %}</p>
+    <div class="range"><div class="range-normal"></div><div class="range-marker"></div></div>
+    <input type="range" class="mt-5 w-full accent-[#3f2a7a]" aria-label="{% trans 'Hemoglobin value' %}">
+    <p class="mt-2 font-semibold" data-readout aria-live="polite"></p>
+  </div>
+</section>
+{% if latest %}
+<section class="mx-auto max-w-6xl px-4">
+  <h2 class="text-2xl font-semibold mb-4">{% trans "Latest" %}</h2>
+  {% include "library/_grid.html" with posts=latest %}
+</section>
+{% else %}
+<section class="mx-auto max-w-6xl px-4"><p class="text-ink-soft">{% trans "No posts yet. Staff can add the first one from the dashboard." %}</p></section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/range-strip.js' %}" defer></script>{% endblock %}

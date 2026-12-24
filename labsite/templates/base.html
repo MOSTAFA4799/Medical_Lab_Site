@@ -1,0 +1,38 @@
+{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}
+<!doctype html>
+<html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "LabNotes" %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% trans "Medical laboratory tests explained in plain language and in scientific detail." %}{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-white">{% trans "Skip to content" %}</a>
+  <header class="border-b border-line bg-white">
+    <nav class="mx-auto max-w-6xl flex items-center gap-6 px-4 py-3" aria-label="{% trans 'Main' %}">
+      <a href="{% url 'home' %}" class="text-xl font-bold text-hema">{% trans "LabNotes" %}</a>
+      <a href="{% url 'library:list' %}" class="hover:text-hema">{% trans "Library" %}</a>
+      <form action="{% url 'library:list' %}" class="ms-auto hidden sm:block" role="search">
+        <input name="q" type="search" placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}" class="rounded border border-line px-3 py-1.5 text-sm">
+      </form>
+      {% get_available_languages as LANGUAGES %}
+      <form action="{% url 'set_language' %}" method="post" class="ms-auto sm:ms-0">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path|slice:'3:' }}">
+        {% if LANG == 'en' %}<button name="language" value="ar" class="text-sm font-medium hover:text-hema" lang="ar">العربية</button>
+        {% else %}<button name="language" value="en" class="text-sm font-medium hover:text-hema" lang="en">English</button>{% endif %}
+      </form>
+      {% if user.is_staff %}<a href="{% url 'dashboard:home' %}" class="rounded bg-hema px-3 py-1.5 text-sm text-white">{% trans "Dashboard" %}</a>{% endif %}
+    </nav>
+  </header>
+  {% if messages %}<div class="mx-auto max-w-6xl w-full px-4 pt-4" role="status">{% for m in messages %}<p class="rounded bg-serum/30 px-3 py-2">{{ m }}</p>{% endfor %}</div>{% endif %}
+  <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
+  <footer class="border-t border-line bg-white mt-16">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-ink-soft">
+      <p>{% trans "This site is for education. It does not replace advice from your doctor or laboratory." %}</p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

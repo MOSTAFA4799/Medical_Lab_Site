@@ -1,0 +1,12 @@
+from django.urls import path
+
+from . import dashboard
+
+app_name = "dashboard"
+
+urlpatterns = [
+    path("", dashboard.home, name="home"),
+    path("posts/new/", dashboard.post_edit, name="post_new"),
+    path("posts/<int:pk>/", dashboard.post_edit, name="post_edit"),
+    path("posts/<int:pk>/delete/", dashboard.post_delete, name="post_delete"),
+]

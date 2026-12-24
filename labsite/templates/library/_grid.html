@@ -1,0 +1,15 @@
+{% load i18n %}
+<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+{% for p in posts %}
+  <li class="rounded-lg bg-white border border-line overflow-hidden">
+    <a href="{{ p.get_absolute_url }}" class="block hover:bg-glass">
+      {% if p.cover %}<img src="{{ p.cover.url }}" alt="{{ p.cover_alt }}" class="aspect-video w-full object-cover" loading="lazy">{% endif %}
+      <div class="p-4">
+        <p class="text-sm text-hema font-medium">{{ p.get_kind_display }}</p>
+        <h3 class="mt-1 text-lg font-semibold">{{ p.title }}</h3>
+        {% if p.summary %}<p class="mt-2 text-sm text-ink-soft">{{ p.summary }}</p>{% endif %}
+      </div>
+    </a>
+  </li>
+{% endfor %}
+</ul>

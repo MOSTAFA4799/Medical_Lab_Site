@@ -19,3 +19,6 @@ node_modules/
 # Editors / OS
 .vscode/
 Thumbs.db
+# Local
+labsite/.env
+labsite/static/css/.gitkeep
