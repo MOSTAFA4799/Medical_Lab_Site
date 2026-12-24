@@ -72,3 +72,20 @@ class VideoUrlTests(TestCase):
 class HealthTests(TestCase):
     def test_healthz(self):
         self.assertEqual(self.client.get("/healthz").json(), {"status": "ok"})
+
+
+class BlockAudienceTests(Base):
+    def test_blocks_carry_audience_marker(self):
+        from .models import PostBlock
+        p = self.make("a", status="pub", published_at=timezone.now(), audience="both")
+        PostBlock.objects.create(post=p, block_type="paragraph", text_en="Plain", audience="general")
+        PostBlock.objects.create(post=p, block_type="paragraph", text_en="Method", audience="scientific")
+        html = self.client.get("/en/library/a/").content.decode()
+        self.assertIn('data-for="general"', html)
+        self.assertIn('data-for="scientific"', html)
+
+    def test_text_is_escaped(self):
+        from .models import PostBlock
+        p = self.make("x", status="pub", published_at=timezone.now())
+        PostBlock.objects.create(post=p, block_type="paragraph", text_en="<script>alert(1)</script>")
+        self.assertNotIn("<script>alert(1)", self.client.get("/en/library/x/").content.decode())

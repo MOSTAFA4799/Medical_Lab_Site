@@ -22,7 +22,7 @@
     {% if post.transcript %}<details class="mt-4"><summary class="cursor-pointer font-medium text-hema">{% trans "Transcript" %}</summary><div class="prose-lab mt-3 whitespace-pre-line">{{ post.transcript }}</div></details>{% endif %}
 
     <div class="prose-lab mt-8" data-for-wrapper>
-      {% for b in post.blocks.all %}
+      {% for b in post.blocks.all %}<div data-for="{% if post.audience == "both" %}{{ b.audience }}{% else %}both{% endif %}">
         {% if b.block_type == "heading" %}<h2>{{ b.text }}</h2>
         {% elif b.block_type == "list" %}<ul>{% for i in b.items %}<li>{{ i }}</li>{% endfor %}</ul>
         {% elif b.block_type == "quote" %}<blockquote>{{ b.text }}</blockquote>
@@ -30,7 +30,7 @@
         {% elif b.block_type == "note" %}<aside class="my-6 rounded border-s-4 border-serum bg-white p-4">{{ b.text }}</aside>
         {% elif b.block_type == "warning" %}<aside class="my-6 rounded border-s-4 border-eosin bg-white p-4" role="note">{{ b.text }}</aside>
         {% else %}<p class="whitespace-pre-line">{{ b.text }}</p>{% endif %}
-      {% endfor %}
+      </div>{% endfor %}
     </div>
 
     {% if post.references.all %}
@@ -43,3 +43,4 @@
   <aside class="text-sm text-ink-soft">{% for t in post.tags.all %}<span class="me-2 inline-block rounded bg-white border border-line px-2 py-1">#{{ t.name }}</span>{% endfor %}</aside>
 </article>
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/audience.js' %}" defer></script>{% endblock %}

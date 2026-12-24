@@ -26,7 +26,7 @@ class PostForm(forms.ModelForm):
 
 
 BlockFormSet = inlineformset_factory(
-    Post, PostBlock, fields=["block_type", "order", "text_en", "text_ar", "image", "alt_text", "caption"], extra=2, can_delete=True)
+    Post, PostBlock, fields=["block_type", "order", "audience", "text_en", "text_ar", "image", "alt_text", "caption"], extra=2, can_delete=True)
 RefFormSet = inlineformset_factory(
     Post, Reference, fields=["order", "authors", "title", "journal", "year", "doi", "url"], extra=1, can_delete=True)
 

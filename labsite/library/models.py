@@ -162,6 +162,8 @@ class PostBlock(BilingualMixin, models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="blocks")
     block_type = models.CharField(max_length=12, choices=Type.choices, default=Type.PARAGRAPH)
     order = models.PositiveIntegerField(default=0)
+    audience = models.CharField(max_length=12, choices=Post.Audience.choices, default=Post.Audience.BOTH,
+                                help_text="Show this block to everyone, or only in plain-language or scientific view.")
     text_en = models.TextField(blank=True)
     text_ar = models.TextField(blank=True)
     image = models.ImageField(upload_to="blocks/%Y/%m/", blank=True, validators=[validate_image])
