@@ -9,7 +9,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.http import HttpResponse
 from django.urls import include, path
 
-from library.sitemaps import PostSitemap
+from library.sitemaps import SITEMAPS
 from . import views
 
 if settings.REQUIRE_STAFF_2FA:
@@ -19,7 +19,7 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path("healthz", views.healthz, name="healthz"),
     path("robots.txt", views.robots, name="robots"),
-    path("sitemap.xml", sitemap, {"sitemaps": {"posts": PostSitemap}}, name="sitemap"),
+    path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap"),
     path("i18n/", include("django.conf.urls.i18n")),
 ]
 
@@ -27,6 +27,7 @@ urlpatterns += i18n_patterns(
     path("", views.home, name="home"),
     path("library/", include("library.urls")),
     path("accounts/", include("accounts.urls", namespace="accounts")),
+    path("write/", include("library.writer_urls", namespace="writer")),
     path("dashboard/", include("library.dashboard_urls", namespace="dashboard")),
     prefix_default_language=True,
 )

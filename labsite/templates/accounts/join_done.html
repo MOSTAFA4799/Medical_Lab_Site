@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Application received" %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-xl px-4 py-16">
+  <h1 class="text-3xl font-bold">{% trans "Application received" %}</h1>
+  <p class="mt-4">{% trans "We will review it. You can sign in once your account is approved." %}</p>
+  <a href="{% url 'home' %}" class="btn btn-primary mt-6">{% trans "Back to home" %}</a>
+</div>
+{% endblock %}

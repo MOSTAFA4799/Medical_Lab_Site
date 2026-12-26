@@ -7,6 +7,7 @@ from django import forms
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Case, IntegerField, Value, When
 from django.forms import inlineformset_factory
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -51,7 +52,8 @@ RefFormSet = inlineformset_factory(
 
 @staff_required
 def home(request):
-    posts = Post.objects.select_related("author").order_by("-updated_at")[:50]
+    waiting_first = Case(When(status=Post.Status.REVIEW, then=Value(0)), default=Value(1), output_field=IntegerField())
+    posts = Post.objects.select_related("author").order_by(waiting_first, "-updated_at")[:50]
     return render(request, "dashboard/home.html", {"posts": posts})
 
 

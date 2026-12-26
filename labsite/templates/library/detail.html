@@ -1,34 +1,38 @@
 {% extends "base.html" %}{% load static i18n %}
-{% block title %}{{ post.title }} · LabNotes{% endblock %}
+{% block title %}{{ post.title }} · {{ SITE_NAME }}{% endblock %}
 {% block description %}{{ post.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.summary }}{% endblock %}
+{% block structured_data %}{% load seo %}{% article_jsonld post %}{% endblock %}
 {% block content %}
 <article class="mx-auto max-w-6xl px-4 py-10 grid gap-10 lg:grid-cols-[1fr_16rem]">
   <div>
-    <p class="text-sm font-medium text-hema">{{ post.get_kind_display }}{% for c in post.categories.all %} · {{ c.name }}{% endfor %}</p>
-    <h1 class="mt-2 text-4xl font-bold text-hema-dark leading-tight">{{ post.title }}</h1>
-    {% if post.summary %}<p class="mt-3 text-lg text-ink-soft">{{ post.summary }}</p>{% endif %}
-    <p class="mt-3 text-sm text-ink-soft">{{ post.author.first_name }} · <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j M Y" }}</time></p>
+    <p class="text-sm font-medium text-brand">{{ post.get_kind_display }}{% for c in post.categories.all %} · {{ c.name }}{% endfor %}</p>
+    <h1 class="mt-2 text-4xl font-bold text-ink leading-tight">{{ post.title }}</h1>
+    {% if post.summary %}<p class="mt-3 text-lg text-muted">{{ post.summary }}</p>{% endif %}
+    <p class="mt-3 text-sm text-muted">{{ post.author.first_name }} · <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j M Y" }}</time></p>
 
     {% if post.audience == "both" %}
-    <div class="mt-6 inline-flex rounded border border-line bg-white p-1" role="group" aria-label="{% trans 'Reading level' %}">
-      <button type="button" data-audience-btn="general" aria-pressed="true" class="rounded px-3 py-1.5 text-sm aria-pressed:bg-hema aria-pressed:text-white">{% trans "Plain language" %}</button>
-      <button type="button" data-audience-btn="scientific" aria-pressed="false" class="rounded px-3 py-1.5 text-sm aria-pressed:bg-hema aria-pressed:text-white">{% trans "Scientific" %}</button>
+    <div class="mt-6 inline-flex rounded border border-line bg-raised p-1" role="group" aria-label="{% trans 'Reading level' %}">
+      <button type="button" data-audience-btn="general" aria-pressed="true" class="rounded px-3 py-1.5 text-sm aria-pressed:bg-teal aria-pressed:text-white">{% trans "Plain language" %}</button>
+      <button type="button" data-audience-btn="scientific" aria-pressed="false" class="rounded px-3 py-1.5 text-sm aria-pressed:bg-teal aria-pressed:text-white">{% trans "Scientific" %}</button>
     </div>{% endif %}
 
     {% if post.kind == "video" and post.embed_url %}
       <div class="mt-8 aspect-video"><iframe class="h-full w-full rounded-lg" src="{{ post.embed_url }}" title="{{ post.title }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     {% elif post.cover %}<img src="{{ post.cover.url }}" alt="{{ post.cover_alt }}" class="mt-8 w-full rounded-lg">{% endif %}
     {% if post.kind == "audio" and post.audio_file %}<audio controls preload="none" class="mt-8 w-full" src="{{ post.audio_file.url }}"></audio>{% endif %}
-    {% if post.transcript %}<details class="mt-4"><summary class="cursor-pointer font-medium text-hema">{% trans "Transcript" %}</summary><div class="prose-lab mt-3 whitespace-pre-line">{{ post.transcript }}</div></details>{% endif %}
+    {% if post.transcript %}<details class="mt-4"><summary class="cursor-pointer font-medium text-brand">{% trans "Transcript" %}</summary><div class="prose-lab mt-3 whitespace-pre-line">{{ post.transcript }}</div></details>{% endif %}
 
     <div class="prose-lab mt-8" data-for-wrapper>
       {% for b in post.blocks.all %}<div data-for="{% if post.audience == "both" %}{{ b.audience }}{% else %}both{% endif %}">
         {% if b.block_type == "heading" %}<h2>{{ b.text }}</h2>
         {% elif b.block_type == "list" %}<ul>{% for i in b.items %}<li>{{ i }}</li>{% endfor %}</ul>
         {% elif b.block_type == "quote" %}<blockquote>{{ b.text }}</blockquote>
-        {% elif b.block_type == "image" and b.image %}<figure class="my-6"><img src="{{ b.image.url }}" alt="{{ b.alt_text }}" class="w-full rounded-lg" loading="lazy">{% if b.caption %}<figcaption class="text-sm text-ink-soft">{{ b.caption }}</figcaption>{% endif %}</figure>
-        {% elif b.block_type == "note" %}<aside class="my-6 rounded border-s-4 border-serum bg-white p-4">{{ b.text }}</aside>
-        {% elif b.block_type == "warning" %}<aside class="my-6 rounded border-s-4 border-eosin bg-white p-4" role="note">{{ b.text }}</aside>
+        {% elif b.block_type == "image" and b.image %}<figure class="my-6"><img src="{{ b.image.url }}" alt="{{ b.alt_text }}" class="w-full rounded-lg" loading="lazy">{% if b.caption %}<figcaption class="text-sm text-muted">{{ b.caption }}</figcaption>{% endif %}</figure>
+        {% elif b.block_type == "note" %}<aside class="my-6 rounded border-s-4 border-brand bg-raised p-4">{{ b.text }}</aside>
+        {% elif b.block_type == "warning" %}<aside class="my-6 rounded border-s-4 border-danger bg-raised p-4" role="note">{{ b.text }}</aside>
         {% else %}<p class="whitespace-pre-line">{{ b.text }}</p>{% endif %}
       </div>{% endfor %}
     </div>
@@ -37,10 +41,13 @@
     <section class="mt-10" aria-labelledby="refs"><h2 id="refs" class="text-xl font-semibold">{% trans "References" %}</h2>
       <ol class="mt-3 list-decimal ps-6 space-y-2 text-sm">
       {% for r in post.references.all %}<li>{{ r.authors }}. {{ r.title }}.{% if r.journal %} <em>{{ r.journal }}</em>{% endif %}{% if r.year %} {{ r.year }}.{% endif %}
-        {% if r.doi %} <a class="text-hema underline" rel="noopener noreferrer" href="https://doi.org/{{ r.doi|urlencode }}">doi:{{ r.doi }}</a>{% elif r.url %} <a class="text-hema underline" rel="noopener noreferrer" href="{{ r.url }}">link</a>{% endif %}</li>{% endfor %}
+        {% if r.doi %} <a class="text-brand underline" rel="noopener noreferrer" href="https://doi.org/{{ r.doi|urlencode }}">doi:{{ r.doi }}</a>{% elif r.url %} <a class="text-brand underline" rel="noopener noreferrer" href="{{ r.url }}">link</a>{% endif %}</li>{% endfor %}
       </ol></section>{% endif %}
   </div>
-  <aside class="text-sm text-ink-soft">{% for t in post.tags.all %}<span class="me-2 inline-block rounded bg-white border border-line px-2 py-1">#{{ t.name }}</span>{% endfor %}</aside>
+  <aside class="text-sm text-muted">
+    {% if sponsor %}<div class="card mb-4"><p class="text-xs font-bold uppercase tracking-widest">{% trans "Sponsored" %}</p>
+      <p class="mt-2 font-semibold text-ink">{{ sponsor.name }}</p><p class="mt-1">{{ sponsor.text }}</p>
+      <a class="mt-2 inline-block text-brand underline" rel="sponsored nofollow noopener" href="{% url 'library:sponsor_click' sponsor.pk %}">{% trans "Visit" %}</a></div>{% endif %}{% for t in post.tags.all %}<span class="me-2 inline-block rounded bg-raised border border-line px-2 py-1">#{{ t.name }}</span>{% endfor %}</aside>
 </article>
 {% endblock %}
 {% block scripts %}<script src="{% static 'js/audience.js' %}" defer></script>{% endblock %}

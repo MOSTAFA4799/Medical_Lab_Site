@@ -88,3 +88,41 @@ class NewAccount(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.user_name
+
+class ContributorApplication(models.Model):
+    """A request to join the writing team."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("Pending")
+        APPROVED = "approved", _("Approved")
+        REJECTED = "rejected", _("Rejected")
+
+    user = models.OneToOneField(NewAccount, on_delete=models.CASCADE, related_name="application")
+    specialty = models.CharField(max_length=200)
+    profile_url = models.URLField(blank=True)
+    motivation = models.TextField(max_length=1000)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)  # also records when the rules were accepted
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.user} ({self.get_status_display()})"
+
+    def approve(self):
+        self.user.is_active = True
+        self.user.save(update_fields=["is_active"])
+        self._decide(self.Status.APPROVED)
+
+    def reject(self):
+        if not self.user.is_staff:
+            self.user.is_active = False
+            self.user.save(update_fields=["is_active"])
+        self._decide(self.Status.REJECTED)
+
+    def _decide(self, status):
+        self.status = status
+        self.decided_at = timezone.now()
+        self.save(update_fields=["status", "decided_at"])

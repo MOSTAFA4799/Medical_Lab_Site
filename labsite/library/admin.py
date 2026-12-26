@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, LabTest, Post, PostBlock, Reference, Tag
+from .models import Category, LabTest, Post, PostBlock, Reference, Sponsor, Tag
 
 
 class BlockInline(admin.StackedInline):
@@ -37,3 +37,10 @@ class LabTestAdmin(admin.ModelAdmin):
     search_fields = ("name_en", "name_ar", "slug")
     prepopulated_fields = {"slug": ("name_en",)}
     filter_horizontal = ("related_posts",)
+
+
+@admin.register(Sponsor)
+class SponsorAdmin(admin.ModelAdmin):
+    list_display = ("name", "is_active", "starts_on", "ends_on", "impressions", "clicks", "ctr")
+    list_filter = ("is_active",)
+    readonly_fields = ("impressions", "clicks")
