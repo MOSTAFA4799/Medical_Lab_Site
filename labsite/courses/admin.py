@@ -4,7 +4,7 @@ from django.utils.safestring import mark_safe
 
 import helpers
 
-from .models import Course, Lesson
+from .models import Course, Enrollment, Lesson, LessonProgress
 
 
 class LessonInline(admin.StackedInline):
@@ -55,3 +55,19 @@ class CourseAdmin(admin.ModelAdmin):
         if not url:
             return "-"
         return format_html('<img src="{}" style="max-width:200px;height:auto;" />', url)
+
+
+@admin.register(Enrollment)
+class EnrollmentAdmin(admin.ModelAdmin):
+    list_display = ["email", "course", "enrolled_at"]
+    list_filter = ["course"]
+    search_fields = ["email__email", "course__title"]
+    readonly_fields = ["email", "course", "enrolled_at"]
+
+
+@admin.register(LessonProgress)
+class LessonProgressAdmin(admin.ModelAdmin):
+    list_display = ["email", "lesson", "completed_at"]
+    list_filter = ["lesson__course"]
+    search_fields = ["email__email", "lesson__title"]
+    readonly_fields = ["email", "lesson", "completed_at"]

@@ -22,6 +22,21 @@
       <div class="leading-relaxed text-muted">{{ object.description|linebreaks }}</div>
     </div>
   {% endif %}
+  {% if can_track %}
+    <form method="post" action="{% url 'lesson_complete' object.course.public_id object.public_id %}" class="mt-6 flex flex-wrap items-center gap-3">
+      {% csrf_token %}
+      {% if is_complete %}
+        <input type="hidden" name="complete" value="0">
+        <span class="badge badge-ok">{% trans "Completed" %}</span>
+        <button class="btn btn-ghost">{% trans "Mark as not complete" %}</button>
+      {% else %}
+        <button class="btn btn-primary">{% trans "Mark as complete" %}</button>
+      {% endif %}
+      {% if progress %}<span class="text-sm text-muted">{% blocktrans with done=progress.done total=progress.total %}{{ done }} of {{ total }} lessons complete{% endblocktrans %}</span>{% endif %}
+    </form>
+  {% else %}
+    <p class="mt-6 text-sm text-muted"><a href="{% url 'login_page' %}" class="font-semibold text-brand hover:underline">{% trans "Sign in with your email" %}</a> {% trans "to save your progress." %}</p>
+  {% endif %}
   <a href="{{ object.course.get_absolute_url }}" class="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline">
     <svg class="size-3.5 rotate-180 rtl:rotate-0" aria-hidden="true" fill="none" viewBox="0 0 14 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/></svg>
     {% trans "Back to course" %}

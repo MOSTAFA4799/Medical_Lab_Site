@@ -3,7 +3,7 @@ from django.test import TestCase, override_settings
 
 from emails.models import Email
 
-from .models import AccessRequirement, Course, Lesson, PublishStatus
+from .models import AccessRequirement, Course, Enrollment, Lesson, LessonProgress, PublishStatus
 
 
 @override_settings(CLOUDINARY_CLOUD_NAME="demo")
@@ -177,3 +177,96 @@ class IntegrationTests(TestCase):
         self.assertContains(response, "الدورات")
         self.assertContains(response, 'dir="rtl"')
         self.assertContains(self.client.get(self.course.get_absolute_url().replace("/en/", "/ar/")), "درس واحد")
+
+
+@override_settings(CLOUDINARY_CLOUD_NAME="demo")
+class ProgressTests(TestCase):
+    """Enrollment and lesson progress, keyed to the verified email in the session."""
+
+    def setUp(self):
+        cloudinary.config(cloud_name="demo", api_key="test-key", api_secret="test-secret")
+        self.course = Course.objects.create(
+            title="PK Basics", description="x", status=PublishStatus.PUBLISHED, access=AccessRequirement.EMAIL_REQUIRED
+        )
+        make = lambda t, o, **kw: Lesson.objects.create(  # noqa: E731
+            course=self.course, title=t, description="d", status=PublishStatus.PUBLISHED, order=o, **kw
+        )
+        self.l1, self.l2 = make("One", 1), make("Two", 2)
+        self.soon = Lesson.objects.create(course=self.course, title="Soon", description="d", status=PublishStatus.COMING_SOON, order=3)
+        self.email = Email.objects.create(email="learner@example.com")
+        self.other = Email.objects.create(email="other@example.com")
+
+    def login(self, email=None):
+        session = self.client.session
+        session["email_id"] = str((email or self.email).id)
+        session.save()
+
+    def complete_url(self, lesson):
+        return f"/en/courses/{self.course.public_id}/lessons/{lesson.public_id}/complete/"
+
+    def test_complete_requires_post_and_verified_email(self):
+        self.assertEqual(self.client.get(self.complete_url(self.l1)).status_code, 405)
+        response = self.client.post(self.complete_url(self.l1))
+        self.assertRedirects(response, "/en/student/login/", fetch_redirect_response=False)
+        self.assertEqual(LessonProgress.objects.count(), 0)
+
+    def test_completing_enrolls_saves_progress_and_goes_to_next_lesson(self):
+        self.login()
+        response = self.client.post(self.complete_url(self.l1))
+        self.assertRedirects(response, self.l2.get_absolute_url(), fetch_redirect_response=False)
+        self.assertTrue(LessonProgress.objects.filter(email=self.email, lesson=self.l1).exists())
+        self.assertTrue(Enrollment.objects.filter(email=self.email, course=self.course).exists())
+
+    def test_completing_twice_does_not_duplicate(self):
+        self.login()
+        self.client.post(self.complete_url(self.l1))
+        self.client.post(self.complete_url(self.l1))
+        self.assertEqual(LessonProgress.objects.count(), 1)
+
+    def test_unmark(self):
+        self.login()
+        self.client.post(self.complete_url(self.l1))
+        self.client.post(self.complete_url(self.l1), {"complete": "0"})
+        self.assertEqual(LessonProgress.objects.count(), 0)
+
+    def test_progress_is_per_email(self):
+        self.login()
+        self.client.post(self.complete_url(self.l1))
+        self.login(self.other)
+        response = self.client.get(self.course.get_absolute_url())
+        self.assertEqual(response.context["progress"]["done"], 0)
+        self.assertNotContains(response, "Continue learning")
+
+    def test_coming_soon_is_not_trackable_and_not_counted(self):
+        self.login()
+        self.assertEqual(self.client.post(self.complete_url(self.soon)).status_code, 404)
+        self.client.post(self.complete_url(self.l1))
+        self.assertEqual(self.client.get(self.course.get_absolute_url()).context["progress"]["total"], 2)
+
+    def test_cannot_complete_a_lesson_you_cannot_open(self):
+        member_only = Course.objects.create(title="Members", description="x", status=PublishStatus.PUBLISHED, access=AccessRequirement.USER_REQUIRED)
+        lesson = Lesson.objects.create(course=member_only, title="M1", description="d", status=PublishStatus.PUBLISHED)
+        self.login()
+        url = f"/en/courses/{member_only.public_id}/lessons/{lesson.public_id}/complete/"
+        self.assertEqual(self.client.post(url).status_code, 403)
+        self.assertEqual(LessonProgress.objects.count(), 0)
+
+    def test_finishing_the_course(self):
+        self.login()
+        self.client.post(self.complete_url(self.l1))
+        self.client.post(self.complete_url(self.l2))
+        response = self.client.get(self.course.get_absolute_url())
+        self.assertTrue(response.context["progress"]["finished"])
+        self.assertContains(response, "Review the course")
+        self.assertContains(response, "100%")
+
+    def test_enroll_button_then_continue(self):
+        self.login()
+        response = self.client.post(f"/en/courses/{self.course.public_id}/enroll/")
+        self.assertRedirects(response, self.l1.get_absolute_url(), fetch_redirect_response=False)
+        self.assertContains(self.client.get(self.course.get_absolute_url()), "Continue learning")
+
+    def test_progress_bar_has_no_inline_style(self):
+        self.login()
+        self.client.post(self.complete_url(self.l1))
+        self.assertNotContains(self.client.get(self.course.get_absolute_url()), "style=")

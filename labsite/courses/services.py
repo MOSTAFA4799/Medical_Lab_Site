@@ -1,6 +1,6 @@
 from emails.models import Email
 
-from .models import AccessRequirement, Course, Lesson, PublishStatus
+from .models import AccessRequirement, Course, Enrollment, Lesson, LessonProgress, PublishStatus
 
 VISIBLE_LESSON_STATUSES = [PublishStatus.PUBLISHED, PublishStatus.COMING_SOON]
 
@@ -68,3 +68,54 @@ def user_can_view_lesson(request, lesson_obj):
     if lesson_obj.can_preview:
         return True
     return user_has_course_access(request, lesson_obj.course)
+
+
+
+# --- Enrollment and progress (keyed to the verified email in the session) ---------
+
+def trackable_lessons(course_obj):
+    """Lessons that count toward progress: visible and not 'coming soon'."""
+    return [lesson for lesson in get_course_lessons(course_obj) if not lesson.is_coming_soon]
+
+
+def completed_lesson_ids(email_obj, course_obj):
+    if email_obj is None:
+        return set()
+    return set(
+        LessonProgress.objects.filter(email=email_obj, lesson__course=course_obj)
+        .values_list("lesson_id", flat=True)
+    )
+
+
+def get_course_progress(email_obj, course_obj, lessons=None):
+    """Return dict(total, done, percent, completed_ids, next_lesson, enrolled)."""
+    lessons = trackable_lessons(course_obj) if lessons is None else lessons
+    done_ids = completed_lesson_ids(email_obj, course_obj)
+    done = sum(1 for lesson in lessons if lesson.id in done_ids)
+    total = len(lessons)
+    next_lesson = next((lesson for lesson in lessons if lesson.id not in done_ids), None)
+    enrolled = email_obj is not None and (
+        Enrollment.objects.filter(email=email_obj, course=course_obj).exists() or done > 0
+    )
+    return {
+        "total": total,
+        "done": done,
+        "percent": int(done * 100 / total) if total else 0,
+        "completed_ids": done_ids,
+        "next_lesson": next_lesson,
+        "enrolled": enrolled,
+        "finished": total > 0 and done == total,
+    }
+
+
+def enroll(email_obj, course_obj):
+    Enrollment.objects.get_or_create(email=email_obj, course=course_obj)
+
+
+def set_lesson_complete(email_obj, lesson_obj, complete=True):
+    """Mark (or unmark) a lesson for this email. Marking also enrolls."""
+    if complete:
+        enroll(email_obj, lesson_obj.course)
+        LessonProgress.objects.get_or_create(email=email_obj, lesson=lesson_obj)
+    else:
+        LessonProgress.objects.filter(email=email_obj, lesson=lesson_obj).delete()
