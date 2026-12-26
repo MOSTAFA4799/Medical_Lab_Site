@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ object.title }} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-20 text-center">
+  <div class="mx-auto mb-6 flex size-14 items-center justify-center rounded-full bg-tint text-brand" aria-hidden="true">
+    <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+  </div>
+  <h1 class="mb-4 text-3xl font-bold">{{ object.title }}</h1>
+  {% if object.course.access == "email_required" %}
+    <p class="mb-8 text-muted">{% trans "This lesson is free. Sign in with your email to watch it, no password needed." %}</p>
+    <a href="{% url 'login_page' %}" class="btn btn-primary">{% trans "Sign in with email" %}</a>
+  {% else %}
+    <p class="mb-8 text-muted">{% trans "This lesson is available to members only." %}</p>
+  {% endif %}
+  <p class="mt-6"><a href="{{ object.course.get_absolute_url }}" class="text-sm font-semibold text-brand hover:underline">{% blocktrans with title=object.course.title %}Back to {{ title }}{% endblocktrans %}</a></p>
+</section>
+{% endblock %}

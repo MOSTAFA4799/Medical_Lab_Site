@@ -19,3 +19,10 @@ Notes
 - Sponsors are added in the admin under "Sponsors"; they appear on article pages with a "Sponsored" label.
 - KPIs: `/en/dashboard/kpis/` (staff only).
 - Set `SITE_URL` and `CONTACT_EMAIL` in the host's environment. After deploying, submit `/sitemap.xml` in Google Search Console.
+
+## Courses (merged from CourseHub)
+
+- Set `BASE_URL` (used in magic-link emails), the `EMAIL_*` SMTP values and the three `CLOUDINARY_*` keys in the host's environment. Without SMTP settings the login link is printed to the console only.
+- Add courses and lessons in the admin. Lesson video is private on Cloudinary and is signed only after the access check passes.
+- The light/dark switch in the header remembers the visitor's choice and otherwise follows their system setting.
+- The Cloudinary video player is self-hosted in `static/vendor/cloudinary-video-player/` (MIT licence) so the Content Security Policy needs no CDN.

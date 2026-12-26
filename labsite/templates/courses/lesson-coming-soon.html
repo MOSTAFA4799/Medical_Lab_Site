@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ object.title }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-20 text-center">
+  <span class="badge badge-warn mb-4">{% trans "Coming soon" %}</span>
+  <h1 class="mb-4 text-3xl font-bold">{{ object.title }}</h1>
+  <p class="mb-8 text-muted">{% trans "This lesson isn't available yet. Check back soon." %}</p>
+  {% with thumb=object.get_thumbnail %}
+    {% if thumb %}<div class="mx-auto mb-8 w-fit overflow-hidden rounded-lg opacity-60 grayscale [&>img]:max-w-full">{{ thumb|safe }}</div>{% endif %}
+  {% endwith %}
+  <a href="{{ object.course.get_absolute_url }}" class="btn btn-primary">{% blocktrans with title=object.course.title %}Back to {{ title }}{% endblocktrans %}</a>
+</section>
+{% endblock %}

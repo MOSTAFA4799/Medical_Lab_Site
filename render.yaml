@@ -29,3 +29,19 @@ services:
         generateValue: true
       - key: DATABASE_URL
         sync: false
+      - key: BASE_URL
+        value: https://labnotes.onrender.com
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_PUBLIC_API_KEY
+        sync: false
+      - key: CLOUDINARY_SECRET_API_KEY
+        sync: false

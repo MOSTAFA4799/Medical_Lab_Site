@@ -1,0 +1,26 @@
+{% load i18n %}
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {% for lesson in queryset %}
+    <article class="card card-link flex flex-col">
+      <p class="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
+        <span>{% blocktrans with n=forloop.counter %}Lesson {{ n }}{% endblocktrans %}</span>
+        {% if lesson.is_coming_soon %}<span class="badge badge-warn">{% trans "Coming soon" %}</span>
+        {% elif lesson.can_preview %}<span class="badge badge-ok">{% trans "Free preview" %}</span>
+        {% elif not has_access %}<span class="badge badge-muted">{% trans "Locked" %}</span>{% endif %}
+      </p>
+      {% with thumb=lesson.get_thumbnail %}
+        {% if thumb %}
+          <a href="{{ lesson.get_absolute_url }}" tabindex="-1" aria-hidden="true" class="mb-3 block overflow-hidden rounded-md [&>img]:h-auto [&>img]:w-full {% if lesson.is_coming_soon %}opacity-60 grayscale{% endif %}">{{ thumb|safe }}</a>
+        {% endif %}
+      {% endwith %}
+      <h3 class="mb-2 text-lg font-bold"><a href="{{ lesson.get_absolute_url }}" class="hover:text-brand">{{ lesson.title }}</a></h3>
+      {% if lesson.description %}<p class="mb-4 text-sm text-muted">{{ lesson.description|striptags|truncatewords:18 }}</p>{% endif %}
+      <a href="{{ lesson.get_absolute_url }}" class="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline">
+        {% if lesson.is_coming_soon %}{% trans "Details" %}{% elif lesson.has_video %}{% trans "Watch" %}{% else %}{% trans "View" %}{% endif %}
+        <svg class="size-3.5 rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 14 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/></svg>
+      </a>
+    </article>
+  {% empty %}
+    <p class="col-span-full rounded-lg border border-dashed border-line-strong p-10 text-center text-muted">{% trans "No lessons yet." %}</p>
+  {% endfor %}
+</div>

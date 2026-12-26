@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load static i18n %}
 {% block title %}{{ SITE_NAME }} · {% trans "Lab results explained by Mostafa Shhata" %}{% endblock %}
 {% block content %}
-<section class="bg-sunken">
+<section class="hero-glow bg-sunken">
   <div class="mx-auto max-w-6xl px-4 py-16 grid gap-10 md:grid-cols-2 items-center">
     <div>
       <p class="text-xs font-bold uppercase tracking-widest text-brand">{% trans "Medical laboratory, explained" %}</p>
@@ -51,6 +51,19 @@
   {% if latest %}{% include "library/_grid.html" with posts=latest %}
   {% else %}<p class="text-muted">{% trans "The first articles are on their way." %}</p>{% endif %}
 </section>
+
+{% if featured_courses %}
+<section class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="courses-h">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h2 id="courses-h" class="text-3xl font-bold">{% trans "Latest courses" %}</h2>
+      <p class="mt-2 text-muted">{% trans "Browse courses in clinical research, bioequivalence and the medical laboratory." %}</p>
+    </div>
+    <a href="{% url 'course_list' %}" class="btn btn-ghost">{% trans "Browse courses" %}</a>
+  </div>
+  {% include "courses/snippets/list-display.html" with queryset=featured_courses %}
+</section>
+{% endif %}
 
 <section class="mx-auto max-w-6xl px-4 grid gap-5 md:grid-cols-2">
   <div class="card">

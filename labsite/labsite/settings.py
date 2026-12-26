@@ -33,6 +33,10 @@ INSTALLED_APPS = [
     "accounts.apps.AccountsConfig",
     "library.apps.LibraryConfig",
     "analytics.apps.AnalyticsConfig",
+    "django_htmx",
+    # Merged from CourseHub (see plan/integration-audit-and-plan.md)
+    "courses.apps.CoursesConfig",
+    "emails.apps.EmailsConfig",
 ]
 
 MIDDLEWARE = [
@@ -46,6 +50,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django_otp.middleware.OTPMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
     "analytics.middleware.PageViewMiddleware",
@@ -57,7 +62,7 @@ WSGI_APPLICATION = "labsite.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        "DIRS": [BASE_DIR / "templates", BASE_DIR / "templates" / "videos" / "snippets"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -150,14 +155,16 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
-# Content Security Policy: no inline scripts, only YouTube/Vimeo may be framed.
+# Content Security Policy: no inline scripts. Only YouTube/Vimeo may be framed; Cloudinary serves course media.
 CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
         "default-src": ["'self'"],
         "script-src": ["'self'"],
         "style-src": ["'self'"],
-        "img-src": ["'self'", "data:", "https://i.ytimg.com", "https://i.vimeocdn.com"],
-        "media-src": ["'self'"],
+        "img-src": ["'self'", "data:", "https://i.ytimg.com", "https://i.vimeocdn.com", "https://res.cloudinary.com"],
+        "media-src": ["'self'", "blob:", "https://res.cloudinary.com"],
+        "connect-src": ["'self'", "https://res.cloudinary.com"],
+        "worker-src": ["'self'", "blob:"],
         "font-src": ["'self'"],
         "frame-src": ["https://www.youtube-nocookie.com", "https://player.vimeo.com"],
         "object-src": ["'none'"],
@@ -177,4 +184,38 @@ LOGGING = {
     "loggers": {"django.security": {"level": "WARNING"}, "axes": {"level": "WARNING"}},
 }
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+# --- Email (magic-link login for courses) ----------------------------------
+# Console backend by default so nothing is sent until real SMTP values are set.
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", default="smtp.gmail.com")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=False)
+EMAIL_TIMEOUT = 20
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+EMAIL_ADDRESS = env("EMAIL_ADDRESS", default=DEFAULT_FROM_EMAIL)
+BASE_URL = env("BASE_URL", default="http://127.0.0.1:8000").rstrip("/")
+EMAIL_TOKEN_EXPIRE_MINUTES = env.int("EMAIL_TOKEN_EXPIRE_MINUTES", default=30)
+EMAIL_TOKEN_COOLDOWN_SECONDS = env.int("EMAIL_TOKEN_COOLDOWN_SECONDS", default=60)
+EMAIL_TOKEN_MAX_PER_HOUR = env.int("EMAIL_TOKEN_MAX_PER_HOUR", default=5)
+
+# --- Cloudinary (course images and private lesson video) ----------------------
+CLOUDINARY_CLOUD_NAME = env("CLOUDINARY_CLOUD_NAME", default="")
+CLOUDINARY_PUBLIC_API_KEY = env("CLOUDINARY_PUBLIC_API_KEY", default="")
+CLOUDINARY_SECRET_API_KEY = env("CLOUDINARY_SECRET_API_KEY", default="")
+CLOUDINARY_API_PROXY = env("CLOUDINARY_API_PROXY", default="")
+# Configured here because the SDK opens its upload connection when cloudinary.models is imported.
+import cloudinary  # noqa: E402
+
+_cloudinary_options = {
+    "cloud_name": CLOUDINARY_CLOUD_NAME,
+    "api_key": CLOUDINARY_PUBLIC_API_KEY,
+    "api_secret": CLOUDINARY_SECRET_API_KEY,
+    "secure": True,
+}
+if CLOUDINARY_API_PROXY:
+    _cloudinary_options["api_proxy"] = CLOUDINARY_API_PROXY
+cloudinary.config(**_cloudinary_options)
