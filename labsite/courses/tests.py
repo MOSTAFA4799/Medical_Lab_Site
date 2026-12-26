@@ -270,3 +270,85 @@ class ProgressTests(TestCase):
         self.login()
         self.client.post(self.complete_url(self.l1))
         self.assertNotContains(self.client.get(self.course.get_absolute_url()), "style=")
+
+
+@override_settings(CLOUDINARY_CLOUD_NAME="", CLOUDINARY_PUBLIC_API_KEY="", CLOUDINARY_SECRET_API_KEY="", REQUIRE_STAFF_2FA=False)
+class DashboardTests(TestCase):
+    """Staff Courses screen: permissions, saving, and the missing-Cloudinary-keys guard."""
+
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from django.contrib.auth.models import Permission
+
+        User = get_user_model()
+        self.admin = User.objects.create_superuser(email="boss@example.com", user_name="boss", first_name="B", password="Str0ng-pass-phrase-1")
+        self.editor = User.objects.create_user(email="ed@example.com", user_name="ed", first_name="E", password="Str0ng-pass-phrase-2", is_staff=True)
+        self.plain_staff = User.objects.create_user(email="ps@example.com", user_name="ps", first_name="P", password="Str0ng-pass-phrase-3", is_staff=True)
+        self.editor.user_permissions.add(*Permission.objects.filter(codename__in=["add_course", "change_course", "view_course", "add_lesson", "change_lesson"]))
+        self.course = Course.objects.create(title="Old", description="x", status=PublishStatus.DRAFT)
+
+    def payload(self, **extra):
+        data = {
+            "title": "BE 101", "description": "Intro", "status": "pub", "access": "anyone", "course_category": "clinical",
+            "lessons-TOTAL_FORMS": "1", "lessons-INITIAL_FORMS": "0", "lessons-MIN_NUM_FORMS": "0", "lessons-MAX_NUM_FORMS": "1000",
+            "lessons-0-title": "Lesson A", "lessons-0-description": "d", "lessons-0-order": "1", "lessons-0-status": "pub",
+        }
+        data.update(extra)
+        return data
+
+    def test_anonymous_is_sent_to_login(self):
+        response = self.client.get("/en/dashboard/courses/")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response["Location"])
+
+    def test_staff_without_course_permission_gets_403(self):
+        self.client.force_login(self.plain_staff)
+        self.assertEqual(self.client.get("/en/dashboard/courses/").status_code, 403)
+        self.assertEqual(self.client.post("/en/dashboard/courses/new/", self.payload()).status_code, 403)
+        self.assertEqual(Course.objects.count(), 1)
+
+    def test_editor_can_create_course_with_lesson_without_cloudinary_keys(self):
+        self.client.force_login(self.editor)
+        response = self.client.post("/en/dashboard/courses/new/", self.payload())
+        self.assertEqual(response.status_code, 302, getattr(response, "context", None) and response.context["form"].errors)
+        course = Course.objects.get(title="BE 101")
+        self.assertEqual(course.lesson_set.count(), 1)
+        self.assertContains(self.client.get("/en/courses/"), "BE 101")
+
+    def test_form_warns_when_uploads_are_off(self):
+        self.client.force_login(self.editor)
+        self.assertContains(self.client.get("/en/dashboard/courses/new/"), "switched off")
+
+    def test_editor_cannot_delete_course(self):
+        self.client.force_login(self.editor)
+        self.assertEqual(self.client.post(f"/en/dashboard/courses/{self.course.pk}/delete/").status_code, 403)
+        self.assertTrue(Course.objects.filter(pk=self.course.pk).exists())
+
+    def test_delete_requires_post(self):
+        self.client.force_login(self.admin)
+        self.assertEqual(self.client.get(f"/en/dashboard/courses/{self.course.pk}/delete/").status_code, 405)
+        self.client.post(f"/en/dashboard/courses/{self.course.pk}/delete/")
+        self.assertFalse(Course.objects.filter(pk=self.course.pk).exists())
+
+    def test_forms_disable_uploads_without_keys_and_admin_uses_them(self):
+        from django.contrib import admin as dj_admin
+
+        from .forms import CourseForm, LessonForm
+        from .admin import CourseAdmin, LessonInline
+
+        form = CourseForm({"title": "T", "description": "d", "status": "pub", "access": "anyone", "course_category": "clinical"})
+        self.assertTrue(form.fields["image"].disabled)
+        self.assertTrue(form.is_valid(), form.errors)  # no upload attempted, so no network call
+        self.assertTrue(LessonForm().fields["video"].disabled)
+        self.assertIs(CourseAdmin.form, CourseForm)
+        self.assertIs(LessonInline.form, LessonForm)
+        self.assertTrue(dj_admin.site.is_registered(Course))
+
+    def test_header_offers_sign_out_to_email_learners(self):
+        learner = Email.objects.create(email="l@example.com")
+        session = self.client.session
+        session["email_id"] = str(learner.id)
+        session.save()
+        html = self.client.get("/en/courses/").content.decode()
+        self.assertIn("/en/student/login/", html)
+        self.assertNotIn("/en/accounts/login/", html)

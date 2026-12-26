@@ -4,11 +4,13 @@ from django.utils.safestring import mark_safe
 
 import helpers
 
+from .forms import CourseForm, LessonForm
 from .models import Course, Enrollment, Lesson, LessonProgress
 
 
 class LessonInline(admin.StackedInline):
     model = Lesson
+    form = LessonForm
     readonly_fields = ["public_id", "updated", "display_image", "display_video"]
     extra = 0
 
@@ -33,6 +35,7 @@ class LessonInline(admin.StackedInline):
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
+    form = CourseForm
     inlines = [LessonInline]
     list_display = ["title", "status", "access", "course_category", "updated"]
     list_filter = ["status", "access", "course_category"]

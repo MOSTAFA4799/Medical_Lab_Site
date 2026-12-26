@@ -880,3 +880,45 @@ msgstr "اكتملت الدورة. أحسنت!"
 
 msgid "This course is for members only."
 msgstr "هذه الدورة للأعضاء فقط."
+
+msgid "Edit course"
+msgstr "تعديل الدورة"
+
+msgid "New course"
+msgstr "دورة جديدة"
+
+msgid "Learners"
+msgstr "المتعلّمون"
+
+msgid "Access"
+msgstr "طريقة الوصول"
+
+msgid "Lessons"
+msgstr "الدروس"
+
+msgid "Image and video uploads are switched off until the Cloudinary keys are added to the .env file. You can still save text and settings."
+msgstr "رفع الصور والفيديو متوقف حتى تضيف مفاتيح Cloudinary إلى ملف ‎.env‎. لا يزال بإمكانك حفظ النصوص والإعدادات."
+
+msgid "Only lessons set to Published appear on the site. Tick Delete to remove a lesson."
+msgstr "تظهر في الموقع الدروس المنشورة فقط. حدّد «حذف» لإزالة درس."
+
+msgid "Need more than one new lesson? Save, then a fresh empty lesson form appears below."
+msgstr "تحتاج أكثر من درس جديد؟ احفظ، ثم يظهر نموذج درس فارغ جديد بالأسفل."
+
+msgid "Deleting a course also deletes its lessons and learner progress. This cannot be undone."
+msgstr "حذف الدورة يحذف دروسها وتقدّم المتعلّمين فيها أيضًا. لا يمكن التراجع عن ذلك."
+
+msgid "Delete this course and all its lessons?"
+msgstr "هل تريد حذف هذه الدورة وكل دروسها؟"
+
+msgid "Delete course"
+msgstr "حذف الدورة"
+
+msgid "View on site"
+msgstr "عرض في الموقع"
+
+msgid "Uploads are off: add the CLOUDINARY_* keys to the .env file first."
+msgstr "الرفع متوقف: أضف مفاتيح CLOUDINARY_* إلى ملف ‎.env‎ أولًا."
+
+msgid "No courses yet. Create your first one."
+msgstr "لا توجد دورات بعد. أنشئ أول دورة."

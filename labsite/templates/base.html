@@ -46,6 +46,7 @@
         </button>
         {% if user.is_authenticated %}<a href="{% url 'accounts:after_login' %}" class="btn btn-primary text-sm">{% if user.is_staff %}{% trans "Dashboard" %}{% else %}{% trans "My articles" %}{% endif %}</a>
         <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="min-h-11 text-sm hover:text-brand">{% trans "Sign out" %}</button></form>
+        {% elif LEARNER_SIGNED_IN %}<a href="{% url 'login_page' %}" class="flex min-h-11 items-center text-sm font-semibold hover:text-brand">{% trans "Sign out" %}</a>
         {% else %}<a href="{% url 'accounts:login' %}" class="flex min-h-11 items-center text-sm font-semibold hover:text-brand">{% trans "Sign in" %}</a>{% endif %}
       </div>
       <nav class="flex w-full flex-wrap gap-x-5 whitespace-nowrap text-sm font-semibold lg:w-auto [&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:text-brand" aria-label="{% trans 'Main' %}">
