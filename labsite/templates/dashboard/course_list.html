@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block title %}{% trans "Courses" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-3xl font-bold">{% trans "Courses" %}</h1>
+    <div class="flex gap-3">
+      <a href="{% url 'dashboard:home' %}" class="btn btn-ghost">{% trans "Dashboard" %}</a>
+      {% if perms.courses.add_course %}<a href="{% url 'dashboard:course_new' %}" class="btn btn-primary">{% trans "New course" %}</a>{% endif %}
+    </div>
+  </div>
+  <div class="mt-6 overflow-x-auto rounded-lg border border-line bg-raised">
+    <table class="w-full text-sm">
+      <thead><tr class="border-b border-line text-muted"><th class="p-3 text-start">{% trans "Title" %}</th><th class="p-3 text-start">{% trans "Status" %}</th><th class="p-3 text-start">{% trans "Access" %}</th><th class="p-3 text-start">{% trans "Lessons" %}</th><th class="p-3 text-start">{% trans "Learners" %}</th><th class="p-3"></th></tr></thead>
+      <tbody>
+      {% for c in courses %}
+        <tr class="border-t border-line">
+          <td class="p-3 font-semibold">{{ c.title|default:c.public_id }}</td>
+          <td class="p-3"><span class="badge {% if c.status == 'pub' %}badge-ok{% elif c.status == 'soon' %}badge-warn{% else %}badge-muted{% endif %}">{{ c.get_status_display }}</span></td>
+          <td class="p-3">{{ c.get_access_display }}</td>
+          <td class="p-3">{{ c.lesson_count }}</td>
+          <td class="p-3">{{ c.learner_count }}</td>
+          <td class="p-3 text-end">
+            {% if c.status == 'pub' %}<a class="me-4 text-brand hover:underline" href="{{ c.get_absolute_url }}">{% trans "View" %}</a>{% endif %}
+            {% if perms.courses.change_course %}<a class="text-brand hover:underline" href="{% url 'dashboard:course_edit' c.pk %}">{% trans "Edit" %}</a>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="p-6 text-muted">{% trans "No courses yet. Create your first one." %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

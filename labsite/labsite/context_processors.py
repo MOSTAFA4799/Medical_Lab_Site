@@ -11,6 +11,8 @@ def site(request):
     if path.startswith(prefix):
         alternates = [(code, f"{base}/{code}/{path[len(prefix):]}") for code, _name in settings.LANGUAGES]
     return {
+        # A learner signed in with an email link (no staff account): the header offers "Sign out".
+        "LEARNER_SIGNED_IN": bool(request.session.get("email_id")) and not request.user.is_authenticated,
         "SITE_NAME": settings.SITE_NAME,
         "SITE_BASE": base,
         "CONTACT_EMAIL": settings.CONTACT_EMAIL,
