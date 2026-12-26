@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import connection
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -25,5 +26,11 @@ def healthz(request):
 
 
 def robots(request):
-    body = "User-agent: *\nDisallow: /dashboard/\nDisallow: /accounts/\n"
+    base = settings.SITE_URL or f"{request.scheme}://{request.get_host()}"
+    lines = ["User-agent: *"]
+    for lang, _name in settings.LANGUAGES:
+        lines += [f"Disallow: /{lang}/dashboard/", f"Disallow: /{lang}/write/",
+                  f"Disallow: /{lang}/accounts/login/", f"Disallow: /{lang}/accounts/otp/"]
+    lines.append(f"Sitemap: {base}/sitemap.xml")
+    body = "\n".join(lines) + "\n"
     return HttpResponse(body, content_type="text/plain")

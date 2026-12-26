@@ -1,16 +1,17 @@
 {% extends "base.html" %}{% load i18n %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-4xl px-4 py-10">
-  <h1 class="text-3xl font-bold text-hema-dark">{% if post %}{% trans "Edit post" %}{% else %}{% trans "New post" %}{% endif %}</h1>
+  <h1 class="text-3xl font-bold text-ink">{% if post %}{% trans "Edit post" %}{% else %}{% trans "New post" %}{% endif %}</h1>
   <form method="post" enctype="multipart/form-data" class="mt-6 space-y-8 [&_input:not([type=checkbox])]:w-full [&_input:not([type=checkbox])]:rounded [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-line [&_input:not([type=checkbox])]:px-3 [&_input:not([type=checkbox])]:py-2 [&_textarea]:w-full [&_textarea]:rounded [&_textarea]:border [&_textarea]:border-line [&_textarea]:p-2 [&_select]:w-full [&_select]:rounded [&_select]:border [&_select]:border-line [&_select]:p-2">{% csrf_token %}
     {{ form.non_field_errors }}
     <section class="grid gap-4 sm:grid-cols-2">{% for f in form %}<div><label for="{{ f.id_for_label }}" class="block text-sm font-medium">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</section>
     <section><h2 class="text-xl font-semibold">{% trans "Content blocks" %}</h2>{{ blocks.management_form }}
-      {% for bf in blocks %}<fieldset class="mt-4 grid gap-3 rounded border border-line bg-white p-4 sm:grid-cols-2">{{ bf.non_field_errors }}{% for f in bf.visible_fields %}<div><label class="block text-sm font-medium" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}{% for h in bf.hidden_fields %}{{ h }}{% endfor %}</fieldset>{% endfor %}</section>
+      {% for bf in blocks %}<fieldset class="mt-4 grid gap-3 rounded border border-line bg-raised p-4 sm:grid-cols-2">{{ bf.non_field_errors }}{% for f in bf.visible_fields %}<div><label class="block text-sm font-medium" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}{% for h in bf.hidden_fields %}{{ h }}{% endfor %}</fieldset>{% endfor %}</section>
     <section><h2 class="text-xl font-semibold">{% trans "References" %}</h2>{{ refs.management_form }}
-      {% for rf in refs %}<fieldset class="mt-4 grid gap-3 rounded border border-line bg-white p-4 sm:grid-cols-2">{{ rf.non_field_errors }}{% for f in rf.visible_fields %}<div><label class="block text-sm font-medium" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}{% for h in rf.hidden_fields %}{{ h }}{% endfor %}</fieldset>{% endfor %}</section>
-    <button class="rounded bg-hema px-6 py-2.5 font-medium text-white">{% trans "Save" %}</button>
+      {% for rf in refs %}<fieldset class="mt-4 grid gap-3 rounded border border-line bg-raised p-4 sm:grid-cols-2">{{ rf.non_field_errors }}{% for f in rf.visible_fields %}<div><label class="block text-sm font-medium" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}{% for h in rf.hidden_fields %}{{ h }}{% endfor %}</fieldset>{% endfor %}</section>
+    <button class="rounded bg-teal px-6 py-2.5 font-medium text-white">{% trans "Save" %}</button>
   </form>
-  {% if post %}<form method="post" action="{% url 'dashboard:post_delete' post.pk %}" class="mt-6">{% csrf_token %}<button class="text-eosin underline">{% trans "Delete this post" %}</button></form>{% endif %}
+  {% if post %}<form method="post" action="{% url 'dashboard:post_delete' post.pk %}" class="mt-6">{% csrf_token %}<button class="text-danger underline">{% trans "Delete this post" %}</button></form>{% endif %}
 </div>
 {% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "KPIs" %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <h1 class="text-3xl font-bold">{% trans "KPIs" %}</h1>
+  <p class="mt-2 text-sm text-muted">{% trans "Public pages only. Bots and staff are not counted. Visitors are counted per day, so someone who returns on another day counts again." %}</p>
+  <dl class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [&_dt]:text-sm [&_dt]:text-muted [&_dd]:mt-1 [&_dd]:font-display [&_dd]:text-3xl [&_dd]:font-bold [&_dd]:tabular-nums">
+    <div class="card"><dt>{% trans "Page views today" %}</dt><dd>{{ totals.today.views }}</dd></div>
+    <div class="card"><dt>{% trans "Visitors today" %}</dt><dd>{{ totals.today.visitors }}</dd></div>
+    <div class="card"><dt>{% trans "Page views, 7 days" %}</dt><dd>{{ totals.week.views }}</dd></div>
+    <div class="card"><dt>{% trans "Daily visitors, 7 days" %}</dt><dd>{{ totals.week.visitors }}</dd></div>
+    <div class="card"><dt>{% trans "Page views, 30 days" %}</dt><dd>{{ totals.month.views }}</dd></div>
+    <div class="card"><dt>{% trans "Daily visitors, 30 days" %}</dt><dd>{{ totals.month.visitors }}</dd></div>
+    <div class="card"><dt>{% trans "Pages per visit" %}</dt><dd>{{ per_visitor }}</dd></div>
+    <div class="card"><dt>{% trans "Published posts" %}</dt><dd>{{ published }}</dd></div>
+    <div class="card"><dt>{% trans "Waiting for review" %}</dt><dd>{{ waiting }}</dd></div>
+    <div class="card"><dt>{% trans "New applications" %}</dt><dd>{{ applications }}</dd></div>
+    <div class="card"><dt>{% trans "Live sponsors" %}</dt><dd>{{ live_sponsors }}</dd></div>
+    <div class="card"><dt>{% trans "Sponsor click rate" %}</dt><dd>{{ ctr }}%</dd></div>
+  </dl>
+  <section class="card mt-6" aria-labelledby="chart-h">
+    <h2 id="chart-h" class="text-xl font-semibold">{% trans "Page views per day" %}</h2>
+    <p class="text-sm text-muted">{% trans "Highest day" %}: {{ peak }}</p>
+    <svg viewBox="0 0 596 120" class="mt-4 w-full text-brand" role="img" aria-labelledby="chart-h" direction="ltr">
+      {% for d in days %}<rect x="{{ d.x }}" y="{{ d.y }}" width="16" height="{{ d.height }}" rx="2" fill="currentColor"><title>{{ d.day|date:"j M" }}: {{ d.views }}</title></rect>{% endfor %}
+    </svg>
+    <details class="mt-3 text-sm"><summary class="cursor-pointer text-brand">{% trans "Show as table" %}</summary>
+      <table class="mt-2 w-full max-w-md tabular-nums"><thead><tr><th class="text-start">{% trans "Day" %}</th><th class="text-start">{% trans "Views" %}</th><th class="text-start">{% trans "Visitors" %}</th></tr></thead>
+      <tbody>{% for d in days %}<tr class="border-t border-line"><td>{{ d.day|date:"j M" }}</td><td>{{ d.views }}</td><td>{{ d.visitors }}</td></tr>{% endfor %}</tbody></table></details>
+  </section>
+  <div class="mt-6 grid gap-5 md:grid-cols-2">
+    <section class="card"><h2 class="text-xl font-semibold">{% trans "Top pages, 30 days" %}</h2>
+      <ul class="mt-3 text-sm">{% for r in top_pages %}<li class="flex gap-3 border-t border-line py-2"><span class="break-all" dir="ltr">{{ r.path }}</span><span class="ms-auto tabular-nums">{{ r.n }}</span></li>{% empty %}<li class="text-muted">{% trans "No visits yet." %}</li>{% endfor %}</ul></section>
+    <section class="card"><h2 class="text-xl font-semibold">{% trans "Where visitors come from" %}</h2>
+      <ul class="mt-3 text-sm">{% for r in top_sources %}<li class="flex gap-3 border-t border-line py-2"><span dir="ltr">{{ r.source }}</span><span class="ms-auto tabular-nums">{{ r.n }}</span></li>{% empty %}<li class="text-muted">{% trans "No outside sources yet." %}</li>{% endfor %}</ul></section>
+  </div>
+  <section class="card mt-6"><h2 class="text-xl font-semibold">{% trans "Sponsors" %}</h2>
+    <p class="text-sm text-muted">{% trans "Impressions" %}: {{ impressions }} · {% trans "Clicks" %}: {{ clicks }}</p>
+    <ul class="mt-3 text-sm">{% for s in sponsors %}<li class="flex flex-wrap gap-3 border-t border-line py-2"><span>{{ s.name }}</span><span class="ms-auto tabular-nums" dir="ltr">{{ s.impressions }} / {{ s.clicks }} / {{ s.ctr }}%</span></li>{% empty %}<li class="text-muted">{% trans "No sponsors yet. Add one in the admin." %}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

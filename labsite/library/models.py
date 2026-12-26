@@ -69,6 +69,7 @@ class Post(BilingualMixin, models.Model):
 
     class Status(models.TextChoices):
         DRAFT = "draft", _("Draft")
+        REVIEW = "rev", _("Waiting for review")
         PUBLISHED = "pub", _("Published")
 
     slug = models.SlugField(max_length=200, unique=True)
@@ -99,6 +100,7 @@ class Post(BilingualMixin, models.Model):
 
     class Meta:
         ordering = ["-published_at", "-created_at"]
+        permissions = [("publish_post", "Can publish own posts without review")]
         indexes = [models.Index(fields=["status", "-published_at"], name="post_pub_idx")]
         constraints = [
             models.CheckConstraint(
@@ -267,3 +269,36 @@ class LabTest(BilingualMixin, models.Model):
 
     def get_absolute_url(self):
         return reverse("library:test_detail", kwargs={"slug": self.slug})
+
+
+class Sponsor(BilingualMixin, models.Model):
+    """A paid placement. Shown with a "Sponsored" label and counted for reporting."""
+
+    name = models.CharField(max_length=120)
+    text_en = models.CharField(max_length=200)
+    text_ar = models.CharField(max_length=200, blank=True)
+    url = models.URLField(max_length=500)
+    is_active = models.BooleanField(default=False)
+    starts_on = models.DateField(default=timezone.localdate)
+    ends_on = models.DateField(null=True, blank=True)
+    impressions = models.PositiveIntegerField(default=0, editable=False)
+    clicks = models.PositiveIntegerField(default=0, editable=False)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def text(self):
+        return self.bi("text")
+
+    @property
+    def ctr(self):
+        return round(100 * self.clicks / self.impressions, 1) if self.impressions else 0
+
+    @classmethod
+    def live(cls):
+        today = timezone.localdate()
+        return cls.objects.filter(Q(ends_on__isnull=True) | Q(ends_on__gte=today), is_active=True, starts_on__lte=today)

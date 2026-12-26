@@ -14,7 +14,7 @@
       marker.style.insetInlineStart = pct(v) + "%";
       var state = v < lo ? el.dataset.low : v > hi ? el.dataset.high : el.dataset.ok;
       out.textContent = v + " " + el.dataset.unit + " · " + state;
-      out.classList.toggle("text-eosin", v < lo || v > hi);
+      out.classList.toggle("text-danger", v < lo || v > hi);
     }
     input.min = min; input.max = max; input.step = el.dataset.step || 0.1;
     input.addEventListener("input", update);

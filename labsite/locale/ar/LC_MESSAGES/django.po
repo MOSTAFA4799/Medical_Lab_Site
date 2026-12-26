@@ -108,9 +108,6 @@ msgstr "حجم الصورة أكبر من %(mb)s ميغابايت."
 msgid "Images"
 msgstr "صور"
 
-msgid "LabNotes"
-msgstr "لاب نوتس"
-
 msgid "Latest"
 msgstr "الأحدث"
 
@@ -187,9 +184,6 @@ msgstr "تسجيل الدخول"
 
 msgid "Skip to content"
 msgstr "انتقل إلى المحتوى"
-
-msgid "Staff sign in"
-msgstr "دخول الفريق"
 
 msgid "Status"
 msgstr "الحالة"
@@ -307,3 +301,417 @@ msgstr "تحقق"
 
 msgid "That code is not valid. Check the time on your phone and try again."
 msgstr "الرمز غير صحيح. تحقق من وقت هاتفك وحاول مجددًا."
+
+msgid "Lab tests explained"
+msgstr "شرح التحاليل الطبية"
+
+msgid "About me"
+msgstr "من أنا"
+
+msgid "Why this site"
+msgstr "أهمية الموقع"
+
+msgid "Join our team"
+msgstr "انضم لفريقنا"
+
+msgid "Contact"
+msgstr "تواصل"
+
+msgid "My articles"
+msgstr "مقالاتي"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Team sign in"
+msgstr "دخول الفريق"
+
+msgid "We count visits without cookies and without storing your IP address."
+msgstr "نحسب الزيارات بدون ملفات كوكيز وبدون حفظ عنوان IP الخاص بك."
+
+msgid "Lab results explained by Mostafa Shhata"
+msgstr "نتائج التحاليل يشرحها مصطفى شحاتة"
+
+msgid "Medical laboratory, explained"
+msgstr "التحاليل الطبية ببساطة"
+
+msgid ""
+"Clear explanations of laboratory tests, from a clinical researcher with a "
+"medical laboratory background."
+msgstr "شرح واضح للتحاليل الطبية، من باحث إكلينيكي بخلفية في المعامل الطبية."
+
+msgid "Look up a test"
+msgstr "ابحث عن تحليل"
+
+msgid "Who I am"
+msgstr "من أنا"
+
+msgid "Mostafa Mahmoud Shhata, Senior Clinical Coordinator"
+msgstr "مصطفى محمود شحاتة، منسق إكلينيكي أول"
+
+msgid ""
+"I coordinate bioequivalence studies at Bio Clinical Center in Egypt and have"
+" supervised more than 24 of them, from volunteer screening to safety "
+"documentation under Good Clinical Practice (GCP). Before that I worked as a "
+"chemist in a medical laboratory. I also build web applications and analyse "
+"data."
+msgstr ""
+"أنسق دراسات التكافؤ الحيوي في Bio Clinical Center بمصر، وأشرفت على أكثر من "
+"24 دراسة، من فحص المتطوعين حتى توثيق السلامة وفق الممارسة السريرية الجيدة "
+"(GCP). وقبلها عملت كيميائيًا في معمل تحاليل طبية، كما أطوّر تطبيقات الويب "
+"وأحلل البيانات."
+
+msgid "Clinical research"
+msgstr "البحث الإكلينيكي"
+
+msgid ""
+"Bioequivalence study coordination, GCP, standard operating procedures and "
+"clinical data verification."
+msgstr ""
+"تنسيق دراسات التكافؤ الحيوي، وGCP، وإجراءات التشغيل القياسية، ومراجعة "
+"البيانات الإكلينيكية."
+
+msgid "Laboratory"
+msgstr "المعمل"
+
+msgid ""
+"BSc in Microbiology and Chemistry, Al-Azhar University. Chemical and "
+"microbiological testing, and a medical analysis practice permit."
+msgstr ""
+"بكالوريوس الميكروبيولوجي والكيمياء، جامعة الأزهر. خبرة في الفحوص الكيميائية "
+"والميكروبيولوجية، وتصريح مزاولة التحاليل الطبية."
+
+msgid "Data and software"
+msgstr "البيانات والبرمجة"
+
+msgid ""
+"Excel, Power BI, SQL and Python for analysis; Django for web applications."
+msgstr "Excel وPower BI وSQL وPython للتحليل، وDjango لتطبيقات الويب."
+
+msgid "Why this site matters"
+msgstr "لماذا هذا الموقع مهم"
+
+msgid ""
+"A lab report is full of numbers and abbreviations. Understanding them helps "
+"you prepare correctly and ask your doctor better questions."
+msgstr ""
+"تقرير المعمل مليء بالأرقام والاختصارات، وفهمها يساعدك على الاستعداد الصحيح "
+"وسؤال طبيبك أسئلة أدق."
+
+msgid ""
+"Written for patients, with a scientific view for students and specialists."
+msgstr "مكتوب للمرضى، مع عرض علمي للطلاب والمتخصصين."
+
+msgid "Sources shown"
+msgstr "مصادر ظاهرة"
+
+msgid ""
+"Articles from our writers carry their references, so you can check them."
+msgstr "مقالات كتّابنا مرفقة بمراجعها حتى تتحقق منها بنفسك."
+
+msgid "Arabic and English"
+msgstr "عربي وإنجليزي"
+
+msgid "The same site in both languages, on phone and desktop."
+msgstr "نفس الموقع باللغتين، على الموبايل والكمبيوتر."
+
+msgid "The first articles are on their way."
+msgstr "أولى المقالات في الطريق."
+
+msgid "Do you work in a lab, research or medicine? Apply to write for us."
+msgstr "تعمل في المعامل أو البحث أو الطب؟ قدّم طلبًا للكتابة معنا."
+
+msgid "How to join"
+msgstr "طريقة الانضمام"
+
+msgid "Sponsor or work with me"
+msgstr "للرعاية أو العمل معي"
+
+msgid ""
+"Labs and health companies can sponsor clearly labelled space. I also take on"
+" data analysis and Django projects."
+msgstr ""
+"يمكن للمعامل وشركات الصحة رعاية مساحة مميّزة بوضوح كإعلان. كما أنفذ مشاريع "
+"تحليل بيانات وDjango."
+
+msgid "Email me"
+msgstr "راسلني"
+
+msgid "Sponsored"
+msgstr "محتوى مموّل"
+
+msgid "Visit"
+msgstr "زيارة"
+
+msgid ""
+"Apply to write about laboratory medicine and clinical research. Read the "
+"steps and rules, then send your application."
+msgstr ""
+"قدّم طلبًا للكتابة عن الطب المعملي والبحث الإكلينيكي. اقرأ الخطوات والشروط "
+"ثم أرسل طلبك."
+
+msgid "If you want to join our team"
+msgstr "لو تريد الانضمام إلى فريقنا"
+
+msgid "Steps"
+msgstr "الخطوات"
+
+msgid "Fill in the form with your real name, specialty and topics."
+msgstr "املأ النموذج باسمك الحقيقي وتخصصك والموضوعات التي تهمك."
+
+msgid "We review your application. You cannot sign in before it is approved."
+msgstr "نراجع طلبك، ولا يمكنك الدخول قبل الموافقة."
+
+msgid "After approval, sign in and write your article."
+msgstr "بعد الموافقة سجّل الدخول واكتب مقالك."
+
+msgid "Send it for review. We publish it, or return it to you as a draft."
+msgstr "أرسله للمراجعة، فننشره أو نعيده لك كمسودة."
+
+msgid "Writing rules"
+msgstr "شروط الكتابة"
+
+msgid "Write your own words. Do not copy from other sites or books."
+msgstr "اكتب بأسلوبك، ولا تنسخ من مواقع أو كتب."
+
+msgid "Add at least one reliable source to every article."
+msgstr "أضف مصدرًا موثوقًا واحدًا على الأقل لكل مقال."
+
+msgid ""
+"Never include a patient name, photo, report or any detail that identifies a "
+"person."
+msgstr "لا تذكر اسم مريض أو صورته أو تقريره أو أي تفصيلة تدل على شخص."
+
+msgid ""
+"Do not give a diagnosis or a treatment dose. Explain, and refer the reader "
+"to a doctor."
+msgstr "لا تقدّم تشخيصًا أو جرعة علاج. اشرح ووجّه القارئ للطبيب."
+
+msgid "Declare any payment or interest connected to what you write."
+msgstr "أفصح عن أي مقابل أو مصلحة مرتبطة بما تكتبه."
+
+msgid "We may edit, return or remove an article that breaks these rules."
+msgstr "يحق لنا تعديل المقال المخالف أو إعادته أو حذفه."
+
+msgid "Application form"
+msgstr "نموذج التقديم"
+
+msgid "Too many attempts. Try again in an hour."
+msgstr "محاولات كثيرة. حاول بعد ساعة."
+
+msgid ""
+"We use these details only to review your application and run your writer "
+"account."
+msgstr "نستخدم هذه البيانات فقط لمراجعة طلبك وإدارة حساب الكتابة."
+
+msgid "Send application"
+msgstr "إرسال الطلب"
+
+msgid "Application received"
+msgstr "وصلنا طلبك"
+
+msgid "We will review it. You can sign in once your account is approved."
+msgstr "سنراجعه، ويمكنك الدخول بعد الموافقة على حسابك."
+
+msgid "Back to home"
+msgstr "العودة للرئيسية"
+
+msgid "Write an article"
+msgstr "اكتب مقالًا"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "No articles yet. Write your first one."
+msgstr "لا توجد مقالات بعد. اكتب أول مقال."
+
+msgid "Save draft"
+msgstr "حفظ كمسودة"
+
+msgid "Publish"
+msgstr "نشر"
+
+msgid "Send for review"
+msgstr "إرسال للمراجعة"
+
+msgid "New here?"
+msgstr "جديد هنا؟"
+
+msgid "Apply to join our team"
+msgstr "قدّم للانضمام لفريقنا"
+
+msgid ""
+"Look up a laboratory test: specimen, reference range, preparation and what "
+"results can mean."
+msgstr "ابحث عن تحليل: العينة والمدى المرجعي والتحضير ومعنى النتائج."
+
+msgid "reference range, preparation and what your result can mean."
+msgstr "المدى المرجعي والتحضير ومعنى نتيجتك."
+
+msgid "Waiting for review"
+msgstr "في انتظار المراجعة"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+msgid "Specialty and qualification"
+msgstr "التخصص والمؤهل"
+
+msgid "LinkedIn or CV link (optional)"
+msgstr "رابط LinkedIn أو السيرة الذاتية (اختياري)"
+
+msgid "What would you like to write about?"
+msgstr "عن ماذا تحب أن تكتب؟"
+
+msgid "I have read the writing rules and agree to them"
+msgstr "قرأت شروط الكتابة وأوافق عليها"
+
+msgid "An account with this email already exists."
+msgstr "يوجد حساب بهذا البريد بالفعل."
+
+msgid "The form could not be sent."
+msgstr "تعذر إرسال النموذج."
+
+msgid "Pending"
+msgstr "قيد المراجعة"
+
+msgid "Approved"
+msgstr "مقبول"
+
+msgid "Rejected"
+msgstr "مرفوض"
+
+msgid "Article language"
+msgstr "لغة المقال"
+
+msgid "Summary (shown in search results)"
+msgstr "الملخص (يظهر في نتائج البحث)"
+
+msgid "Categories"
+msgstr "التصنيفات"
+
+msgid "Article text"
+msgstr "نص المقال"
+
+msgid "Sources"
+msgstr "المصادر"
+
+msgid ""
+"Leave an empty line between paragraphs. Start a heading with \"## \" and "
+"list items with \"- \"."
+msgstr ""
+"اترك سطرًا فارغًا بين الفقرات. ابدأ العنوان الفرعي بـ \"## \" وعناصر القائمة"
+" بـ \"- \"."
+
+msgid ""
+"One source per line: Authors | Title | Year | link (year and link are "
+"optional)."
+msgstr ""
+"مصدر في كل سطر: المؤلفون | العنوان | السنة | الرابط (السنة والرابط "
+"اختياريان)."
+
+msgid "Each source needs at least authors and a title, separated by |."
+msgstr "كل مصدر يحتاج المؤلفين والعنوان على الأقل، ويفصل بينهما |."
+
+msgid "Check the year in your sources."
+msgstr "راجع السنة في المصادر."
+
+msgid "Add at least one source."
+msgstr "أضف مصدرًا واحدًا على الأقل."
+
+msgid "Published."
+msgstr "تم النشر."
+
+msgid "Sent for review."
+msgstr "أُرسل للمراجعة."
+
+msgid "Draft saved."
+msgstr "تم حفظ المسودة."
+
+msgid "KPIs"
+msgstr "مؤشرات الأداء"
+
+msgid ""
+"Public pages only. Bots and staff are not counted. Visitors are counted per "
+"day, so someone who returns on another day counts again."
+msgstr ""
+"الصفحات العامة فقط، بدون الروبوتات وأعضاء الإدارة. الزائر يُحسب مرة في "
+"اليوم، ومن يعود في يوم آخر يُحسب مجددًا."
+
+msgid "Page views today"
+msgstr "مشاهدات اليوم"
+
+msgid "Visitors today"
+msgstr "زوار اليوم"
+
+msgid "Page views, 7 days"
+msgstr "المشاهدات، 7 أيام"
+
+msgid "Daily visitors, 7 days"
+msgstr "الزيارات اليومية، 7 أيام"
+
+msgid "Page views, 30 days"
+msgstr "المشاهدات، 30 يومًا"
+
+msgid "Daily visitors, 30 days"
+msgstr "الزيارات اليومية، 30 يومًا"
+
+msgid "Pages per visit"
+msgstr "صفحات لكل زيارة"
+
+msgid "Published posts"
+msgstr "المنشورات"
+
+msgid "New applications"
+msgstr "طلبات جديدة"
+
+msgid "Live sponsors"
+msgstr "الرعاة الحاليون"
+
+msgid "Sponsor click rate"
+msgstr "معدل نقر الإعلانات"
+
+msgid "Page views per day"
+msgstr "المشاهدات يوميًا"
+
+msgid "Highest day"
+msgstr "أعلى يوم"
+
+msgid "Show as table"
+msgstr "عرض كجدول"
+
+msgid "Day"
+msgstr "اليوم"
+
+msgid "Views"
+msgstr "المشاهدات"
+
+msgid "Visitors"
+msgstr "الزوار"
+
+msgid "Top pages, 30 days"
+msgstr "أكثر الصفحات، 30 يومًا"
+
+msgid "No visits yet."
+msgstr "لا توجد زيارات بعد."
+
+msgid "Where visitors come from"
+msgstr "مصادر الزوار"
+
+msgid "No outside sources yet."
+msgstr "لا توجد مصادر خارجية بعد."
+
+msgid "Sponsors"
+msgstr "الرعاة"
+
+msgid "Impressions"
+msgstr "مرات الظهور"
+
+msgid "Clicks"
+msgstr "النقرات"
+
+msgid "No sponsors yet. Add one in the admin."
+msgstr "لا يوجد رعاة بعد. أضف من لوحة الإدارة."

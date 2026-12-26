@@ -11,3 +11,11 @@ Notes
 - The free service sleeps when idle, so the first visit can be slow.
 - Rebuild CSS after template changes: `tailwindcss -i src/source.css -o static/css/tailwind.css --minify` (or `pip install pytailwindcss`).
 - Run `python manage.py check --deploy` and `pip-audit` before each release.
+
+## Team, sponsors and KPIs
+
+- Writers apply at `/en/accounts/join/`. Approve them in the admin under "Contributor applications" (select, then "Approve").
+- Their articles arrive as "Waiting for review" at the top of the dashboard. To let a trusted writer publish directly, give the user the permission "Can publish own posts without review".
+- Sponsors are added in the admin under "Sponsors"; they appear on article pages with a "Sponsored" label.
+- KPIs: `/en/dashboard/kpis/` (staff only).
+- Set `SITE_URL` and `CONTACT_EMAIL` in the host's environment. After deploying, submit `/sitemap.xml` in Google Search Console.

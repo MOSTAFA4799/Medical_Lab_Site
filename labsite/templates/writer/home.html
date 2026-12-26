@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "My articles" %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-4xl px-4 py-10">
+  <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-bold">{% trans "My articles" %}</h1>
+    <a href="{% url 'writer:new' %}" class="btn btn-primary">{% trans "Write an article" %}</a></div>
+  <ul class="mt-6 space-y-3">
+    {% for p in posts %}<li class="card flex flex-wrap items-center gap-3"><span class="font-semibold">{{ p.title }}</span>
+      <span class="ms-auto rounded-full bg-tint px-3 py-1 text-sm">{{ p.get_status_display }}</span>
+      {% if p.status == "pub" %}<a class="text-brand underline" href="{{ p.get_absolute_url }}">{% trans "View" %}</a>
+      {% else %}<a class="text-brand underline" href="{% url 'writer:edit' p.pk %}">{% trans "Edit" %}</a>{% endif %}</li>
+    {% empty %}<li class="text-muted">{% trans "No articles yet. Write your first one." %}</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

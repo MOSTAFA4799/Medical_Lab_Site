@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% load i18n %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block content %}<div class="mx-auto max-w-6xl px-4 py-10">
-  <div class="flex items-center justify-between"><h1 class="text-3xl font-bold text-hema-dark">{% trans "Lab tests" %}</h1><a href="{% url 'dashboard:test_new' %}" class="rounded bg-hema px-4 py-2 text-white">{% trans "New test" %}</a></div>
-  <ul class="mt-6 divide-y divide-line bg-white border border-line">{% for t in tests %}<li class="flex justify-between p-3"><span>{{ t.name|default:t.slug }}{% if not t.is_published %} <em class="text-ink-soft">({% trans "Draft" %})</em>{% endif %}</span><a class="text-hema underline" href="{% url 'dashboard:test_edit' t.pk %}">{% trans "Edit" %}</a></li>{% empty %}<li class="p-6 text-ink-soft">{% trans "No tests yet. Create your first one." %}</li>{% endfor %}</ul>
+  <div class="flex items-center justify-between"><h1 class="text-3xl font-bold text-ink">{% trans "Lab tests" %}</h1><a href="{% url 'dashboard:test_new' %}" class="rounded bg-teal px-4 py-2 text-white">{% trans "New test" %}</a></div>
+  <ul class="mt-6 divide-y divide-line bg-raised border border-line">{% for t in tests %}<li class="flex justify-between p-3"><span>{{ t.name|default:t.slug }}{% if not t.is_published %} <em class="text-muted">({% trans "Draft" %})</em>{% endif %}</span><a class="text-brand underline" href="{% url 'dashboard:test_edit' t.pk %}">{% trans "Edit" %}</a></li>{% empty %}<li class="p-6 text-muted">{% trans "No tests yet. Create your first one." %}</li>{% endfor %}</ul>
 </div>{% endblock %}

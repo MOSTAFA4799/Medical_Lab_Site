@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "django_otp.plugins.otp_static",  # backup codes
     "accounts.apps.AccountsConfig",
     "library.apps.LibraryConfig",
+    "analytics.apps.AnalyticsConfig",
 ]
 
 MIDDLEWARE = [
@@ -47,6 +48,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
+    "analytics.middleware.PageViewMiddleware",
 ]
 
 ROOT_URLCONF = "labsite.urls"
@@ -64,10 +66,18 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
                 "csp.context_processors.nonce",
+                "labsite.context_processors.site",
             ],
         },
     },
 ]
+
+# --- Site identity (brand, SEO, contact) -----------------------------------
+SITE_NAME = env("SITE_NAME", default="MS Lab")
+SITE_URL = env("SITE_URL", default="").rstrip("/")  # e.g. https://example.com, used for canonical links
+CONTACT_EMAIL = env("CONTACT_EMAIL", default="")  # public contact address; the button is hidden when empty
+# Number of trusted proxies in front of the app (Render: 1). Used to read the visitor address for counting.
+TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
 
 # --- Database: SQLite locally, set DATABASE_URL (Postgres) in production ----
 DATABASES = {"default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
@@ -82,10 +92,10 @@ AUTHENTICATION_BACKENDS = [
 AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = 1  # hours
 AXES_LOCKOUT_PARAMETERS = ["ip_address", "username"]
-OTP_TOTP_ISSUER = "LabNotes"
+OTP_TOTP_ISSUER = "MS Lab"
 REQUIRE_STAFF_2FA = env.bool("REQUIRE_STAFF_2FA", default=True)  # staff must use an authenticator app
 LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "dashboard:home"
+LOGIN_REDIRECT_URL = "accounts:after_login"
 LOGOUT_REDIRECT_URL = "/"
 
 PASSWORD_HASHERS = [

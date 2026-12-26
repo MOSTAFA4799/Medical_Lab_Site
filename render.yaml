@@ -19,6 +19,12 @@ services:
         value: labnotes.onrender.com
       - key: CSRF_TRUSTED_ORIGINS
         value: https://labnotes.onrender.com
+      - key: SITE_URL
+        value: https://labnotes.onrender.com
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
       - key: ADMIN_URL
         generateValue: true
       - key: DATABASE_URL

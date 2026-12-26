@@ -1,8 +1,8 @@
 from django.core.paginator import Paginator
-from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.db.models import F, Q
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Category, LabTest, Post
+from .models import Category, LabTest, Post, Sponsor
 
 
 def post_list(request):
@@ -31,7 +31,10 @@ def post_detail(request, slug):
         Post.objects.published().select_related("author").prefetch_related("blocks", "references", "categories", "tags"),
         slug=slug,
     )
-    return render(request, "library/detail.html", {"post": post})
+    sponsor = Sponsor.live().order_by("?").first()
+    if sponsor and request.method == "GET":
+        Sponsor.objects.filter(pk=sponsor.pk).update(impressions=F("impressions") + 1)
+    return render(request, "library/detail.html", {"post": post, "sponsor": sponsor})
 
 
 def test_list(request):
@@ -46,3 +49,9 @@ def test_detail(request, slug):
     test = get_object_or_404(LabTest.objects.prefetch_related("related_posts"), slug=slug, is_published=True)
     related = test.related_posts.published()
     return render(request, "library/test_detail.html", {"test": test, "related": related})
+
+
+def sponsor_click(request, pk):
+    sponsor = get_object_or_404(Sponsor.live(), pk=pk)
+    Sponsor.objects.filter(pk=sponsor.pk).update(clicks=F("clicks") + 1)
+    return redirect(sponsor.url)  # URL is set by staff in the admin, never taken from the request

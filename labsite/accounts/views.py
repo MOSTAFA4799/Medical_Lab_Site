@@ -14,10 +14,31 @@ from django.utils.translation import gettext as _
 from django_otp import login as otp_login
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
+from .forms import JoinForm, too_many_applications
+
 
 class CodeForm(forms.Form):
     code = forms.CharField(label="Code", max_length=6, min_length=6,
                            widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "one-time-code"}))
+
+
+def join(request):
+    if request.method == "POST" and too_many_applications(request):
+        return render(request, "accounts/join.html", {"form": JoinForm(), "limited": True}, status=429)
+    form = JoinForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("accounts:join_done")
+    return render(request, "accounts/join.html", {"form": form})
+
+
+def join_done(request):
+    return render(request, "accounts/join_done.html")
+
+
+@login_required
+def after_login(request):
+    return redirect("dashboard:home" if request.user.is_staff else "writer:home")
 
 
 def _qr_data_uri(url):

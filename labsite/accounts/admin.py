@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.db import models
 
-from .models import NewAccount
+from .models import ContributorApplication, NewAccount
 from django.forms import Textarea
 
 
@@ -48,3 +48,23 @@ class NewAccountAdmin(UserAdmin):
             },
         ),
     )
+
+@admin.register(ContributorApplication)
+class ContributorApplicationAdmin(admin.ModelAdmin):
+    list_display = ("user", "specialty", "status", "created_at")
+    list_filter = ("status",)
+    readonly_fields = ("user", "specialty", "profile_url", "motivation", "status", "created_at", "decided_at")
+    actions = ["approve", "reject"]
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(description="Approve: activate the writer account", permissions=["change"])
+    def approve(self, request, queryset):
+        for application in queryset.select_related("user"):
+            application.approve()
+
+    @admin.action(description="Reject: keep the account inactive", permissions=["change"])
+    def reject(self, request, queryset):
+        for application in queryset.select_related("user"):
+            application.reject()

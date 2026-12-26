@@ -1,26 +1,72 @@
 {% extends "base.html" %}{% load static i18n %}
+{% block title %}{{ SITE_NAME }} · {% trans "Lab results explained by Mostafa Shhata" %}{% endblock %}
 {% block content %}
-<section class="mx-auto max-w-6xl px-4 py-14 grid gap-10 md:grid-cols-2 items-center">
-  <div>
-    <h1 class="text-4xl md:text-5xl font-bold leading-tight text-hema-dark">{% trans "Your lab result, explained." %}</h1>
-    <p class="mt-4 text-lg text-ink-soft max-w-[48ch]">{% trans "Articles, videos and audio on laboratory tests, written for patients and for scientists." %}</p>
-    <a href="{% url 'library:list' %}" class="mt-6 inline-block rounded bg-hema px-5 py-3 font-medium text-white hover:bg-hema-dark">{% trans "Browse the library" %}</a>
-  </div>
-  <div class="rounded-lg border border-line bg-white p-6" data-range data-min="8" data-max="20" data-lo="12" data-hi="16" data-start="14" data-unit="g/dL" data-low="{% trans 'below range' %}" data-high="{% trans 'above range' %}" data-ok="{% trans 'within range' %}">
-    <p class="font-semibold">{% trans "Try it: hemoglobin" %}</p>
-    <p class="text-sm text-ink-soft mb-6">{% trans "Drag to see how a result sits against a reference range. Example range only; ranges differ by lab, age and sex." %}</p>
-    <div class="range"><div class="range-normal"></div><div class="range-marker"></div></div>
-    <input type="range" class="mt-5 w-full accent-[#3f2a7a]" aria-label="{% trans 'Hemoglobin value' %}">
-    <p class="mt-2 font-semibold" data-readout aria-live="polite"></p>
+<section class="bg-sunken">
+  <div class="mx-auto max-w-6xl px-4 py-16 grid gap-10 md:grid-cols-2 items-center">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-brand">{% trans "Medical laboratory, explained" %}</p>
+      <h1 class="mt-3 text-4xl md:text-[3.5rem] font-bold leading-tight">{% trans "Your lab result, explained." %}</h1>
+      <p class="mt-4 text-lg text-muted max-w-[48ch]">{% trans "Clear explanations of laboratory tests, from a clinical researcher with a medical laboratory background." %}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="{% url 'library:list' %}" class="btn btn-primary">{% trans "Browse the library" %}</a>
+        <a href="{% url 'library:test_list' %}" class="btn btn-ghost">{% trans "Look up a test" %}</a>
+        <a href="#about" class="btn btn-ghost">{% trans "Who I am" %}</a>
+      </div>
+    </div>
+    <div class="card" data-range data-min="8" data-max="20" data-lo="12" data-hi="16" data-start="14" data-unit="g/dL" data-low="{% trans 'below range' %}" data-high="{% trans 'above range' %}" data-ok="{% trans 'within range' %}">
+      <p class="font-semibold">{% trans "Try it: hemoglobin" %}</p>
+      <p class="text-sm text-muted mb-6">{% trans "Drag to see how a result sits against a reference range. Example range only; ranges differ by lab, age and sex." %}</p>
+      <div class="range"><div class="range-normal"></div><div class="range-marker"></div></div>
+      <input type="range" class="mt-5 w-full accent-[var(--teal)]" aria-label="{% trans 'Hemoglobin value' %}">
+      <p class="mt-2 font-semibold" data-readout aria-live="polite"></p>
+    </div>
   </div>
 </section>
-{% if latest %}
-<section class="mx-auto max-w-6xl px-4">
-  <h2 class="text-2xl font-semibold mb-4">{% trans "Latest" %}</h2>
-  {% include "library/_grid.html" with posts=latest %}
+
+<section id="about" class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="about-h">
+  <h2 id="about-h" class="text-3xl font-bold">{% trans "Who I am" %}</h2>
+  <p class="mt-2 text-lg font-semibold text-brand">{% trans "Mostafa Mahmoud Shhata, Senior Clinical Coordinator" %}</p>
+  <p class="mt-4 max-w-[68ch]">{% trans "I coordinate bioequivalence studies at Bio Clinical Center in Egypt and have supervised more than 24 of them, from volunteer screening to safety documentation under Good Clinical Practice (GCP). Before that I worked as a chemist in a medical laboratory. I also build web applications and analyse data." %}</p>
+  <ul class="mt-8 grid gap-5 md:grid-cols-3">
+    <li class="card"><h3 class="text-xl font-semibold">{% trans "Clinical research" %}</h3><p class="mt-2 text-muted">{% trans "Bioequivalence study coordination, GCP, standard operating procedures and clinical data verification." %}</p></li>
+    <li class="card"><h3 class="text-xl font-semibold">{% trans "Laboratory" %}</h3><p class="mt-2 text-muted">{% trans "BSc in Microbiology and Chemistry, Al-Azhar University. Chemical and microbiological testing, and a medical analysis practice permit." %}</p></li>
+    <li class="card"><h3 class="text-xl font-semibold">{% trans "Data and software" %}</h3><p class="mt-2 text-muted">{% trans "Excel, Power BI, SQL and Python for analysis; Django for web applications." %}</p></li>
+  </ul>
 </section>
-{% else %}
-<section class="mx-auto max-w-6xl px-4"><p class="text-ink-soft">{% trans "No posts yet. Staff can add the first one from the dashboard." %}</p></section>
-{% endif %}
+
+<section id="why" class="bg-sunken" aria-labelledby="why-h">
+  <div class="mx-auto max-w-6xl px-4 py-16">
+    <h2 id="why-h" class="text-3xl font-bold">{% trans "Why this site matters" %}</h2>
+    <p class="mt-4 max-w-[68ch]">{% trans "A lab report is full of numbers and abbreviations. Understanding them helps you prepare correctly and ask your doctor better questions." %}</p>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      <li class="card"><h3 class="text-xl font-semibold">{% trans "Plain language" %}</h3><p class="mt-2 text-muted">{% trans "Written for patients, with a scientific view for students and specialists." %}</p></li>
+      <li class="card"><h3 class="text-xl font-semibold">{% trans "Sources shown" %}</h3><p class="mt-2 text-muted">{% trans "Articles from our writers carry their references, so you can check them." %}</p></li>
+      <li class="card"><h3 class="text-xl font-semibold">{% trans "Arabic and English" %}</h3><p class="mt-2 text-muted">{% trans "The same site in both languages, on phone and desktop." %}</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-16">
+  <h2 class="text-3xl font-bold mb-6">{% trans "Latest" %}</h2>
+  {% if latest %}{% include "library/_grid.html" with posts=latest %}
+  {% else %}<p class="text-muted">{% trans "The first articles are on their way." %}</p>{% endif %}
+</section>
+
+<section class="mx-auto max-w-6xl px-4 grid gap-5 md:grid-cols-2">
+  <div class="card">
+    <h2 class="text-2xl font-semibold">{% trans "Join our team" %}</h2>
+    <p class="mt-2 text-muted">{% trans "Do you work in a lab, research or medicine? Apply to write for us." %}</p>
+    <a href="{% url 'accounts:join' %}" class="btn btn-primary mt-4">{% trans "How to join" %}</a>
+  </div>
+  <div id="contact" class="card">
+    <h2 class="text-2xl font-semibold">{% trans "Sponsor or work with me" %}</h2>
+    <p class="mt-2 text-muted">{% trans "Labs and health companies can sponsor clearly labelled space. I also take on data analysis and Django projects." %}</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      {% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}" class="btn btn-primary">{% trans "Email me" %}</a>{% endif %}
+      <a href="https://www.linkedin.com/in/mostafashhata24" class="btn btn-ghost" rel="me noopener">LinkedIn</a>
+      <a href="https://github.com/MOSTAFA4799" class="btn btn-ghost" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+</section>
 {% endblock %}
 {% block scripts %}<script src="{% static 'js/range-strip.js' %}" defer></script>{% endblock %}

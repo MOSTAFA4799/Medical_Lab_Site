@@ -1,14 +1,15 @@
 {% extends "base.html" %}{% load static i18n %}
-{% block title %}{{ test.name }} · LabNotes{% endblock %}
+{% block title %}{{ test.name }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ test.name }}: {% trans "reference range, preparation and what your result can mean." %}{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-3xl px-4 py-10">
-  <h1 class="text-4xl font-bold text-hema-dark">{{ test.name }}</h1>
-  {% if test.specimen %}<p class="mt-2 text-ink-soft">{% trans "Specimen" %}: {{ test.specimen }}</p>{% endif %}
-  <div class="mt-8 rounded-lg border border-line bg-white p-6" data-range data-min="{{ test.scale_min|stringformat:'s' }}" data-max="{{ test.scale_max|stringformat:'s' }}" data-lo="{{ test.ref_low|stringformat:'s' }}" data-hi="{{ test.ref_high|stringformat:'s' }}" data-start="{{ test.ref_low|stringformat:'s' }}" data-unit="{{ test.unit }}" data-step="0.1" data-low="{% trans 'below range' %}" data-high="{% trans 'above range' %}" data-ok="{% trans 'within range' %}">
+  <h1 class="text-4xl font-bold text-ink">{{ test.name }}</h1>
+  {% if test.specimen %}<p class="mt-2 text-muted">{% trans "Specimen" %}: {{ test.specimen }}</p>{% endif %}
+  <div class="mt-8 rounded-lg border border-line bg-raised p-6" data-range data-min="{{ test.scale_min|stringformat:'s' }}" data-max="{{ test.scale_max|stringformat:'s' }}" data-lo="{{ test.ref_low|stringformat:'s' }}" data-hi="{{ test.ref_high|stringformat:'s' }}" data-start="{{ test.ref_low|stringformat:'s' }}" data-unit="{{ test.unit }}" data-step="0.1" data-low="{% trans 'below range' %}" data-high="{% trans 'above range' %}" data-ok="{% trans 'within range' %}">
     <p class="font-semibold">{% trans "Reference range" %}: {{ test.ref_low|floatformat:"-2" }}–{{ test.ref_high|floatformat:"-2" }} {{ test.unit }}</p>
-    {% if test.range_note %}<p class="text-sm text-ink-soft mb-5">{{ test.range_note }}</p>{% endif %}
+    {% if test.range_note %}<p class="text-sm text-muted mb-5">{{ test.range_note }}</p>{% endif %}
     <div class="range"><div class="range-normal"></div><div class="range-marker"></div></div>
-    <input type="range" class="mt-5 w-full accent-[#3f2a7a]" aria-label="{% trans 'Your result' %}">
+    <input type="range" class="mt-5 w-full accent-[var(--teal)]" aria-label="{% trans 'Your result' %}">
     <p class="mt-2 font-semibold" data-readout aria-live="polite"></p>
   </div>
   <div class="prose-lab mt-8">

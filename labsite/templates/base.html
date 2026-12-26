@@ -1,37 +1,63 @@
-{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}
+{% load static i18n seo %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}
 <!doctype html>
 <html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% trans "LabNotes" %}{% endblock %}</title>
+  <title>{% block title %}{{ SITE_NAME }} · {% trans "Lab tests explained" %}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% trans "Medical laboratory tests explained in plain language and in scientific detail." %}{% endblock %}">
+  {% block robots %}{% endblock %}
+  <link rel="canonical" href="{{ CANONICAL_URL }}">
+  {% for code, href in ALTERNATES %}<link rel="alternate" hreflang="{{ code }}" href="{{ href }}">
+  {% endfor %}{% if DEFAULT_ALTERNATE %}<link rel="alternate" hreflang="x-default" href="{{ DEFAULT_ALTERNATE }}">{% endif %}
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% trans "Medical laboratory tests explained in plain language and in scientific detail." %}{% endblock %}">
+  <meta property="og:url" content="{{ CANONICAL_URL }}">
+  <meta property="og:image" content="{{ SITE_BASE }}{% static 'img/og-card.png' %}">
+  <meta property="og:locale" content="{% if LANG == 'ar' %}ar_EG{% else %}en_US{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0A6C74">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/ms-lab-mark.svg' %}">
   <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  {% site_jsonld %}{% block structured_data %}{% endblock %}
 </head>
 <body class="min-h-screen flex flex-col">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-white">{% trans "Skip to content" %}</a>
-  <header class="border-b border-line bg-white">
-    <nav class="mx-auto max-w-6xl flex items-center gap-6 px-4 py-3" aria-label="{% trans 'Main' %}">
-      <a href="{% url 'home' %}" class="text-xl font-bold text-hema">{% trans "LabNotes" %}</a>
-      <a href="{% url 'library:list' %}" class="hover:text-hema">{% trans "Library" %}</a>
-      <a href="{% url 'library:test_list' %}" class="hover:text-hema">{% trans "Lab tests" %}</a>
-      <form action="{% url 'library:list' %}" class="ms-auto hidden sm:block" role="search">
-        <input name="q" type="search" placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}" class="rounded border border-line px-3 py-1.5 text-sm">
-      </form>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-raised">{% trans "Skip to content" %}</a>
+  <header class="border-b border-line bg-surface">
+    <div class="mx-auto max-w-6xl flex flex-wrap items-center gap-x-6 px-4 py-2">
+      <a href="{% url 'home' %}" class="flex min-h-11 items-center gap-2 font-display text-xl font-bold text-ink" dir="ltr">
+        <img src="{% static 'img/ms-lab-mark.svg' %}" alt="" width="36" height="36">{{ SITE_NAME }}</a>
       {% get_available_languages as LANGUAGES %}
-      <form action="{% url 'set_language' %}" method="post" class="ms-auto sm:ms-0">{% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.get_full_path|slice:'3:' }}">
-        {% if LANG == 'en' %}<button name="language" value="ar" class="text-sm font-medium hover:text-hema" lang="ar">العربية</button>
-        {% else %}<button name="language" value="en" class="text-sm font-medium hover:text-hema" lang="en">English</button>{% endif %}
-      </form>
-      {% if user.is_staff %}<a href="{% url 'dashboard:home' %}" class="rounded bg-hema px-3 py-1.5 text-sm text-white">{% trans "Dashboard" %}</a>{% endif %}
-    </nav>
+      <div class="ms-auto flex items-center gap-3 lg:order-last">
+        <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path|slice:'3:' }}">
+          {% if LANG == 'en' %}<button name="language" value="ar" class="min-h-11 text-sm font-semibold hover:text-brand" lang="ar">العربية</button>
+          {% else %}<button name="language" value="en" class="min-h-11 text-sm font-semibold hover:text-brand" lang="en">English</button>{% endif %}
+        </form>
+        {% if user.is_authenticated %}<a href="{% url 'accounts:after_login' %}" class="btn btn-primary text-sm">{% if user.is_staff %}{% trans "Dashboard" %}{% else %}{% trans "My articles" %}{% endif %}</a>
+        <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="min-h-11 text-sm hover:text-brand">{% trans "Sign out" %}</button></form>
+        {% else %}<a href="{% url 'accounts:login' %}" class="flex min-h-11 items-center text-sm font-semibold hover:text-brand">{% trans "Sign in" %}</a>{% endif %}
+      </div>
+      <nav class="flex w-full flex-wrap gap-x-5 whitespace-nowrap text-sm font-semibold lg:w-auto [&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:text-brand" aria-label="{% trans 'Main' %}">
+        <a href="{% url 'home' %}#about">{% trans "About me" %}</a>
+        <a href="{% url 'home' %}#why">{% trans "Why this site" %}</a>
+        <a href="{% url 'library:list' %}">{% trans "Library" %}</a>
+        <a href="{% url 'library:test_list' %}">{% trans "Lab tests" %}</a>
+        <a href="{% url 'accounts:join' %}">{% trans "Join our team" %}</a>
+        <a href="{% url 'home' %}#contact">{% trans "Contact" %}</a>
+      </nav>
+    </div>
   </header>
-  {% if messages %}<div class="mx-auto max-w-6xl w-full px-4 pt-4" role="status">{% for m in messages %}<p class="rounded bg-serum/30 px-3 py-2">{{ m }}</p>{% endfor %}</div>{% endif %}
+  {% if messages %}<div class="mx-auto max-w-6xl w-full px-4 pt-4" role="status">{% for m in messages %}<p class="rounded bg-tint px-3 py-2">{{ m }}</p>{% endfor %}</div>{% endif %}
   <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
-  <footer class="border-t border-line bg-white mt-16">
-    <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-ink-soft">
-      <p>{% trans "This site is for education. It does not replace advice from your doctor or laboratory." %}</p>
+  <footer class="mt-16 bg-navy text-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 text-sm flex flex-wrap items-center gap-4">
+      <img src="{% static 'img/ms-lab-mark-reversed.svg' %}" alt="" width="32" height="32">
+      <div class="max-w-[60ch]"><p>{% trans "This site is for education. It does not replace advice from your doctor or laboratory." %}</p>
+        <p class="mt-1">{% trans "We count visits without cookies and without storing your IP address." %}</p></div>
+      <p class="ms-auto" dir="ltr">© {% now "Y" %} {{ SITE_NAME }}</p>
     </div>
   </footer>
   {% block scripts %}{% endblock %}
