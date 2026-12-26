@@ -2,6 +2,8 @@ from django.core.paginator import Paginator
 from django.db.models import F, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
+from analytics.utils import is_real_visitor
+
 from .models import Category, LabTest, Post, Sponsor
 
 
@@ -32,7 +34,7 @@ def post_detail(request, slug):
         slug=slug,
     )
     sponsor = Sponsor.live().order_by("?").first()
-    if sponsor and request.method == "GET":
+    if sponsor and request.method == "GET" and is_real_visitor(request):
         Sponsor.objects.filter(pk=sponsor.pk).update(impressions=F("impressions") + 1)
     return render(request, "library/detail.html", {"post": post, "sponsor": sponsor})
 
@@ -53,5 +55,6 @@ def test_detail(request, slug):
 
 def sponsor_click(request, pk):
     sponsor = get_object_or_404(Sponsor.live(), pk=pk)
-    Sponsor.objects.filter(pk=sponsor.pk).update(clicks=F("clicks") + 1)
+    if is_real_visitor(request):
+        Sponsor.objects.filter(pk=sponsor.pk).update(clicks=F("clicks") + 1)
     return redirect(sponsor.url)  # URL is set by staff in the admin, never taken from the request

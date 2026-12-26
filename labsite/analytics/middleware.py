@@ -8,11 +8,10 @@ from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
 from .models import DailyPageStat, DailyVisitor
-from .utils import client_ip
+from .utils import client_ip, is_real_visitor
 
 logger = logging.getLogger(__name__)
 
-BOTS = re.compile(r"bot|crawl|spider|slurp|preview|monitor|curl|wget|python-|headless|facebookexternalhit", re.IGNORECASE)
 # Only public content pages are counted.
 PUBLIC = re.compile(r"^/(en|ar)/(library/.*|accounts/join/(done/)?)?$")
 
@@ -32,14 +31,11 @@ class PageViewMiddleware:
         return response
 
     def _countable(self, request, response):
-        agent = request.META.get("HTTP_USER_AGENT", "")
         return (
             request.method == "GET"
             and response.status_code == 200
             and PUBLIC.match(request.path_info) is not None
-            and agent != ""
-            and not BOTS.search(agent)
-            and not getattr(getattr(request, "user", None), "is_staff", False)
+            and is_real_visitor(request)
         )
 
     def _record(self, request):

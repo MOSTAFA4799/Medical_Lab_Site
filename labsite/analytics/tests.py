@@ -44,7 +44,8 @@ class KpiAndSponsorTests(TestCase):
     def test_sponsor_click_is_counted_and_inactive_is_hidden(self):
         sponsor = Sponsor.objects.create(name="Acme", text_en="Hi", url="https://example.com/", is_active=True)
         url = reverse("library:sponsor_click", args=[sponsor.pk])
-        self.assertRedirects(self.client.get(url), "https://example.com/", fetch_redirect_response=False)
+        self.client.get(url, HTTP_USER_AGENT="Googlebot/2.1")
+        self.assertRedirects(self.client.get(url, **BROWSER), "https://example.com/", fetch_redirect_response=False)
         sponsor.refresh_from_db()
         self.assertEqual(sponsor.clicks, 1)
         sponsor.is_active = False
