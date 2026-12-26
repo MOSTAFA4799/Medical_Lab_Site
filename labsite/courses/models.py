@@ -266,3 +266,33 @@ class Lesson(models.Model):
                 self, field_name="video", format="jpg", as_html=True, width=width, sign_url=True
             )
         return ""
+
+
+class Enrollment(models.Model):
+    """A verified email that started a course. Created on the first completed lesson or "Start"."""
+
+    email = models.ForeignKey("emails.Email", on_delete=models.CASCADE, related_name="enrollments")
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="enrollments")
+    enrolled_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["email", "course"], name="unique_enrollment")]
+        ordering = ["-enrolled_at"]
+
+    def __str__(self):
+        return f"{self.email} in {self.course}"
+
+
+class LessonProgress(models.Model):
+    """One row per (verified email, lesson) the learner marked complete."""
+
+    email = models.ForeignKey("emails.Email", on_delete=models.CASCADE, related_name="lesson_progress")
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="progress")
+    completed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["email", "lesson"], name="unique_lesson_progress")]
+        verbose_name_plural = "lesson progress"
+
+    def __str__(self):
+        return f"{self.email} completed {self.lesson}"

@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n static %}
 {% block title %}{{ object.title }} · {{ SITE_NAME }}{% endblock %}
 {% block description %}{{ object.description|striptags|truncatewords:25 }}{% endblock %}
 {% block content %}
@@ -20,16 +20,36 @@
         </div>
         <h1 class="mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">{{ object.title }}</h1>
         <div class="mb-8 text-lg leading-relaxed text-muted">{{ object.description|linebreaks }}</div>
+        {% if can_track and progress.enrolled %}
+          <div class="mb-6 max-w-md" data-progress>
+            <div class="mb-1 flex justify-between text-sm font-semibold">
+              <span>{% blocktrans with done=progress.done total=progress.total %}{{ done }} of {{ total }} lessons complete{% endblocktrans %}</span>
+              <span dir="ltr">{{ progress.percent }}%</span>
+            </div>
+            <div class="h-2.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress.percent }}" aria-label="{% trans 'Course progress' %}">
+              <div class="progress-fill h-full rounded-full bg-aqua" data-width="{{ progress.percent }}"></div>
+            </div>
+          </div>
+        {% endif %}
         <div class="flex flex-col gap-3 sm:flex-row">
-          {% if first_lesson %}
-            <a href="{{ first_lesson.get_absolute_url }}" class="btn btn-primary">
-              {% if has_access %}{% trans "Start the course" %}{% else %}{% trans "Watch the first lesson" %}{% endif %}
-            </a>
+          {% if progress.next_lesson and progress.enrolled %}
+            <a href="{{ progress.next_lesson.get_absolute_url }}" class="btn btn-primary">{% trans "Continue learning" %}</a>
+          {% elif progress.finished %}
+            <a href="{{ first_lesson.get_absolute_url }}" class="btn btn-primary">{% trans "Review the course" %}</a>
+          {% elif first_lesson %}
+            {% if has_access and can_track %}
+              <form method="post" action="{% url 'course_enroll' object.public_id %}">{% csrf_token %}<button class="btn btn-primary w-full">{% trans "Start the course" %}</button></form>
+            {% else %}
+              <a href="{{ first_lesson.get_absolute_url }}" class="btn btn-primary">{% if has_access %}{% trans "Start the course" %}{% else %}{% trans "Watch the first lesson" %}{% endif %}</a>
+            {% endif %}
           {% endif %}
           {% if not has_access and object.access == "email_required" %}
             <a href="{% url 'login_page' %}" class="btn btn-ghost">{% trans "Sign in to unlock all lessons" %}</a>
           {% endif %}
         </div>
+        {% if has_access and not can_track %}
+          <p class="mt-3 text-sm text-muted"><a href="{% url 'login_page' %}" class="font-semibold text-brand hover:underline">{% trans "Sign in with your email" %}</a> {% trans "to save your progress." %}</p>
+        {% endif %}
       </div>
       <div>
         {% with display_image=object.get_display_image %}
@@ -55,3 +75,4 @@
   {% include 'courses/snippets/lesson-list-display.html' with queryset=lessons_queryset has_access=has_access %}
 </section>
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/progress-bar.js' %}" defer></script>{% endblock %}

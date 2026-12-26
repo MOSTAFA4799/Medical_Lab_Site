@@ -844,3 +844,39 @@ msgstr[2] "درسان"
 msgstr[3] "%(n)s دروس"
 msgstr[4] "%(n)s درسًا"
 msgstr[5] "%(n)s درس"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Course progress"
+msgstr "تقدّم الدورة"
+
+msgid "Continue learning"
+msgstr "واصل التعلّم"
+
+msgid "Review the course"
+msgstr "راجع الدورة"
+
+msgid "Sign in with your email"
+msgstr "سجّل الدخول ببريدك الإلكتروني"
+
+msgid "to save your progress."
+msgstr "لحفظ تقدّمك."
+
+msgid "Mark as complete"
+msgstr "تحديد كمكتمل"
+
+msgid "Mark as not complete"
+msgstr "إلغاء تحديد الاكتمال"
+
+msgid "%(done)s of %(total)s lessons complete"
+msgstr "اكتمل %(done)s من %(total)s من الدروس"
+
+msgid "Sign in with your email to save your progress."
+msgstr "سجّل الدخول ببريدك الإلكتروني لحفظ تقدّمك."
+
+msgid "Course complete. Well done!"
+msgstr "اكتملت الدورة. أحسنت!"
+
+msgid "This course is for members only."
+msgstr "هذه الدورة للأعضاء فقط."
