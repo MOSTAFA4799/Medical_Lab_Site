@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{{ object.title }} · {{ SITE_NAME }}{% endblock %}
+{% block head_extra %}{% if video_embed %}<link rel="stylesheet" href="{% static 'vendor/cloudinary-video-player/player.min.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-5xl px-4 py-10">
+  <nav class="mb-6 text-sm text-muted" aria-label="{% trans 'Breadcrumb' %}">
+    <a href="{% url 'course_list' %}" class="hover:text-brand hover:underline">{% trans "Courses" %}</a>
+    <span class="mx-2" aria-hidden="true">/</span>
+    <a href="{{ object.course.get_absolute_url }}" class="hover:text-brand hover:underline">{{ object.course.title }}</a>
+    <span class="mx-2" aria-hidden="true">/</span>
+    <span class="text-ink" aria-current="page">{{ object.title }}</span>
+  </nav>
+  <h1 class="mb-6 text-3xl font-bold">{{ object.title }}</h1>
+  {% if object.has_video and video_embed %}
+    <div class="mb-8 overflow-hidden rounded-lg bg-black shadow-lg" dir="ltr">{{ video_embed|safe }}</div>
+  {% else %}
+    <div class="mb-8 flex h-64 items-center justify-center rounded-lg bg-sunken text-muted md:h-96">{% trans "No video for this lesson." %}</div>
+  {% endif %}
+  {% if object.description %}
+    <div class="card">
+      <h2 class="mb-3 text-lg font-bold">{% trans "About this lesson" %}</h2>
+      <div class="leading-relaxed text-muted">{{ object.description|linebreaks }}</div>
+    </div>
+  {% endif %}
+  <a href="{{ object.course.get_absolute_url }}" class="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline">
+    <svg class="size-3.5 rotate-180 rtl:rotate-0" aria-hidden="true" fill="none" viewBox="0 0 14 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/></svg>
+    {% trans "Back to course" %}
+  </a>
+</section>
+{% endblock %}
+{% block scripts %}{% if video_embed %}
+<script src="{% static 'vendor/cloudinary-video-player/player.min.js' %}"></script>
+<script src="{% static 'js/course-video.js' %}" defer></script>{% endif %}{% endblock %}

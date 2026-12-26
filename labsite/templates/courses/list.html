@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Courses" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="hero-glow bg-sunken">
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <p class="text-xs font-bold uppercase tracking-widest text-brand">{% trans "Learn" %}</p>
+    <h1 class="mt-2 text-4xl font-bold">{% trans "Courses" %}</h1>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted">{% trans "Practical courses in clinical research, bioequivalence and the medical laboratory." %}</p>
+  </div>
+</section>
+<section class="mx-auto max-w-6xl px-4 py-10">
+  {% include 'courses/snippets/list-display.html' with queryset=object_list %}
+</section>
+{% endblock %}

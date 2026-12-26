@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n django_htmx %}
+{% block title %}{% if request.session.email_id %}{% trans "Sign out" %}{% else %}{% trans "Sign in" %}{% endif %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block head_extra %}{% htmx_script %}{% endblock %}
+{% block content %}
+<section class="bg-sunken">
+  <div class="mx-auto flex min-h-[55vh] flex-col items-center justify-center px-6 py-16">
+    <div class="card w-full sm:max-w-md">
+      <div class="space-y-4 p-1 sm:p-4">
+        <h1 class="text-xl font-bold md:text-2xl">
+          {% if request.session.email_id %}{% trans "Are you sure you want to sign out?" %}{% else %}{% trans "Sign in to watch courses" %}{% endif %}
+        </h1>
+        <div hx-get="{% url 'email_token_login' %}" hx-trigger="load"><p class="text-sm text-muted">{% trans "Loading…" %}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

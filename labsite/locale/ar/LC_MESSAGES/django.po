@@ -715,3 +715,132 @@ msgstr "النقرات"
 
 msgid "No sponsors yet. Add one in the admin."
 msgstr "لا يوجد رعاة بعد. أضف من لوحة الإدارة."
+
+msgid "Courses"
+msgstr "الدورات"
+
+msgid "Switch to dark mode"
+msgstr "التبديل إلى الوضع الداكن"
+
+msgid "Switch to light mode"
+msgstr "التبديل إلى الوضع الفاتح"
+
+msgid "Coming soon"
+msgstr "قريبًا"
+
+msgid "View course"
+msgstr "عرض الدورة"
+
+msgid "No courses yet."
+msgstr "لا توجد دورات بعد."
+
+msgid "Lesson %(n)s"
+msgstr "الدرس %(n)s"
+
+msgid "Free preview"
+msgstr "معاينة مجانية"
+
+msgid "Locked"
+msgstr "مقفل"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Watch"
+msgstr "مشاهدة"
+
+msgid "No lessons yet."
+msgstr "لا توجد دروس بعد."
+
+msgid "Learn"
+msgstr "تعلّم"
+
+msgid "Practical courses in clinical research, bioequivalence and the medical laboratory."
+msgstr "دورات عملية في البحث الإكلينيكي وتكافؤ التوافر الحيوي والمختبر الطبي."
+
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+msgid "Free and open"
+msgstr "مجانية ومفتوحة للجميع"
+
+msgid "Free with email sign-in"
+msgstr "مجانية بتسجيل الدخول بالبريد"
+
+msgid "Members only"
+msgstr "للأعضاء فقط"
+
+msgid "Start the course"
+msgstr "ابدأ الدورة"
+
+msgid "Watch the first lesson"
+msgstr "شاهد الدرس الأول"
+
+msgid "Sign in to unlock all lessons"
+msgstr "سجّل الدخول لفتح كل الدروس"
+
+msgid "Course content"
+msgstr "محتوى الدورة"
+
+msgid "Locked lessons need email sign-in"
+msgstr "الدروس المقفلة تتطلب تسجيل الدخول بالبريد الإلكتروني"
+
+msgid "Locked lessons need a member account"
+msgstr "الدروس المقفلة تتطلب حساب عضو"
+
+msgid "No video for this lesson."
+msgstr "لا يوجد فيديو لهذا الدرس."
+
+msgid "About this lesson"
+msgstr "عن هذا الدرس"
+
+msgid "Back to course"
+msgstr "العودة إلى الدورة"
+
+msgid "This lesson is free. Sign in with your email to watch it, no password needed."
+msgstr "هذا الدرس مجاني. سجّل الدخول ببريدك الإلكتروني لمشاهدته، دون كلمة مرور."
+
+msgid "Sign in with email"
+msgstr "تسجيل الدخول بالبريد الإلكتروني"
+
+msgid "This lesson is available to members only."
+msgstr "هذا الدرس متاح للأعضاء فقط."
+
+msgid "Back to %(title)s"
+msgstr "العودة إلى %(title)s"
+
+msgid "This lesson isn't available yet. Check back soon."
+msgstr "هذا الدرس غير متاح بعد. عاود الزيارة قريبًا."
+
+msgid "Are you sure you want to sign out?"
+msgstr "هل تريد تسجيل الخروج؟"
+
+msgid "Sign in to watch courses"
+msgstr "سجّل الدخول لمشاهدة الدورات"
+
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+msgid "Send me a login link"
+msgstr "أرسل لي رابط الدخول"
+
+msgid "No password needed. We email you a link that works once."
+msgstr "لا حاجة لكلمة مرور. نرسل لك رابطًا يعمل مرة واحدة."
+
+msgid "Latest courses"
+msgstr "أحدث الدورات"
+
+msgid "Browse courses in clinical research, bioequivalence and the medical laboratory."
+msgstr "تصفّح دورات في البحث الإكلينيكي وتكافؤ التوافر الحيوي والمختبر الطبي."
+
+msgid "Browse courses"
+msgstr "تصفّح الدورات"
+
+msgid "%(n)s lesson"
+msgid_plural "%(n)s lessons"
+msgstr[0] "لا دروس"
+msgstr[1] "درس واحد"
+msgstr[2] "درسان"
+msgstr[3] "%(n)s دروس"
+msgstr[4] "%(n)s درسًا"
+msgstr[5] "%(n)s درس"

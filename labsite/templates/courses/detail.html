@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ object.title }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ object.description|striptags|truncatewords:25 }}{% endblock %}
+{% block content %}
+<section class="hero-glow border-b border-line bg-sunken">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <nav class="mb-6 text-sm text-muted" aria-label="{% trans 'Breadcrumb' %}">
+      <a href="{% url 'course_list' %}" class="hover:text-brand hover:underline">{% trans "Courses" %}</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-ink" aria-current="page">{{ object.title }}</span>
+    </nav>
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <span class="badge">{{ object.get_course_category_display }}</span>
+          <span class="badge badge-muted">{% blocktrans count n=lessons_queryset|length %}{{ n }} lesson{% plural %}{{ n }} lessons{% endblocktrans %}</span>
+          {% if object.access == "anyone" %}<span class="badge badge-ok">{% trans "Free and open" %}</span>
+          {% elif object.access == "email_required" %}<span class="badge badge-warn">{% trans "Free with email sign-in" %}</span>
+          {% else %}<span class="badge badge-muted">{% trans "Members only" %}</span>{% endif %}
+        </div>
+        <h1 class="mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">{{ object.title }}</h1>
+        <div class="mb-8 text-lg leading-relaxed text-muted">{{ object.description|linebreaks }}</div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          {% if first_lesson %}
+            <a href="{{ first_lesson.get_absolute_url }}" class="btn btn-primary">
+              {% if has_access %}{% trans "Start the course" %}{% else %}{% trans "Watch the first lesson" %}{% endif %}
+            </a>
+          {% endif %}
+          {% if not has_access and object.access == "email_required" %}
+            <a href="{% url 'login_page' %}" class="btn btn-ghost">{% trans "Sign in to unlock all lessons" %}</a>
+          {% endif %}
+        </div>
+      </div>
+      <div>
+        {% with display_image=object.get_display_image %}
+          {% if display_image %}
+            <img src="{{ display_image }}" alt="{{ object.title }}" class="w-full rounded-lg shadow-lg">
+          {% else %}
+            <div class="flex h-64 w-full items-center justify-center rounded-lg bg-teal shadow-lg md:h-80" aria-hidden="true">
+              <span class="font-display text-7xl font-bold text-white/90">{{ object.title|first|upper }}</span>
+            </div>
+          {% endif %}
+        {% endwith %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mx-auto max-w-6xl px-4 py-12">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+    <h2 class="text-2xl font-bold">{% trans "Course content" %}</h2>
+    {% if not has_access %}
+      <p class="text-sm text-muted">{% if object.access == "email_required" %}{% trans "Locked lessons need email sign-in" %}{% else %}{% trans "Locked lessons need a member account" %}{% endif %}</p>
+    {% endif %}
+  </div>
+  {% include 'courses/snippets/lesson-list-display.html' with queryset=lessons_queryset has_access=has_access %}
+</section>
+{% endblock %}

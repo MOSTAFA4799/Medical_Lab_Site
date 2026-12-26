@@ -1,0 +1,21 @@
+{% load i18n %}
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {% for object in queryset %}
+    <article class="card card-link flex flex-col">
+      <p class="mb-3 flex flex-wrap items-center gap-2">
+        <span class="badge">{{ object.get_course_category_display }}</span>
+        {% if object.is_coming_soon %}<span class="badge badge-warn">{% trans "Coming soon" %}</span>{% endif %}
+      </p>
+      {% if object.image %}
+        <a href="{{ object.get_absolute_url }}" class="mb-3 block overflow-hidden rounded-md [&>img]:h-auto [&>img]:w-full" tabindex="-1" aria-hidden="true">{{ object.get_thumbnail|safe }}</a>
+      {% endif %}
+      <h2 class="mb-4 text-xl font-bold"><a href="{{ object.get_absolute_url }}" class="hover:text-brand">{{ object.title }}</a></h2>
+      <a href="{{ object.get_absolute_url }}" class="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline">
+        {% trans "View course" %}
+        <svg class="size-3.5 rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 14 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/></svg>
+      </a>
+    </article>
+  {% empty %}
+    <p class="col-span-full rounded-lg border border-dashed border-line-strong p-10 text-center text-muted">{% trans "No courses yet." %}</p>
+  {% endfor %}
+</div>

@@ -3,6 +3,7 @@ from django.db import connection
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 
+from courses import services as course_services
 from library.models import Post
 
 
@@ -12,6 +13,7 @@ def home(request):
         "latest": posts[:6],
         "videos": posts.filter(kind=Post.Kind.VIDEO)[:3],
         "audio": posts.filter(kind=Post.Kind.AUDIO)[:3],
+        "featured_courses": course_services.get_publish_courses()[:3],
     })
 
 
