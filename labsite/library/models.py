@@ -69,7 +69,10 @@ class Post(BilingualMixin, models.Model):
 
     class Status(models.TextChoices):
         DRAFT = "draft", _("Draft")
-        REVIEW = "rev", _("Waiting for review")
+        REVIEW = "rev", _("Pending review")
+        CHANGES = "chg", _("Changes requested")
+        PROOF = "prf", _("Proofreading")
+        APPROVED = "apr", _("Approved")
         PUBLISHED = "pub", _("Published")
 
     slug = models.SlugField(max_length=200, unique=True)
@@ -100,7 +103,11 @@ class Post(BilingualMixin, models.Model):
 
     class Meta:
         ordering = ["-published_at", "-created_at"]
-        permissions = [("publish_post", "Can publish own posts without review")]
+        permissions = [
+            ("publish_post", "Legacy: publishing is now limited to administrators"),
+            ("review_post", "Can review submitted posts"),
+            ("proofread_post", "Can proofread posts"),
+        ]
         indexes = [models.Index(fields=["status", "-published_at"], name="post_pub_idx")]
         constraints = [
             models.CheckConstraint(
@@ -119,6 +126,12 @@ class Post(BilingualMixin, models.Model):
     @property
     def title(self):
         return self.bi("title")
+
+    @property
+    def latest_note(self):
+        """The newest reviewer note that asked for changes, shown to the author."""
+        event = self.events.filter(to_status=self.Status.CHANGES).exclude(note="").order_by("-created_at", "-id").first()
+        return event.note if event else ""
 
     @property
     def summary(self):
@@ -302,3 +315,21 @@ class Sponsor(BilingualMixin, models.Model):
     def live(cls):
         today = timezone.localdate()
         return cls.objects.filter(Q(ends_on__isnull=True) | Q(ends_on__gte=today), is_active=True, starts_on__lte=today)
+
+
+class PostEvent(models.Model):
+    """One row per status change: who moved a post, when, and why. Rows are never edited."""
+
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="events")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
+    from_status = models.CharField(max_length=5, choices=Post.Status.choices)
+    to_status = models.CharField(max_length=5, choices=Post.Status.choices)
+    note = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+        indexes = [models.Index(fields=["post", "created_at"], name="postevent_post_idx")]
+
+    def __str__(self):
+        return f"{self.post_id}: {self.from_status} -> {self.to_status}"

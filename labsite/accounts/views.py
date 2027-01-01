@@ -38,7 +38,9 @@ def join_done(request):
 
 @login_required
 def after_login(request):
-    return redirect("dashboard:home" if request.user.is_staff else "writer:home")
+    from library.workflow import has_workflow_role
+
+    return redirect("dashboard:home" if has_workflow_role(request.user) else "writer:home")
 
 
 def _qr_data_uri(url):

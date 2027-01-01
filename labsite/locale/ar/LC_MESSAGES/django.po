@@ -755,7 +755,9 @@ msgstr "لا توجد دروس بعد."
 msgid "Learn"
 msgstr "تعلّم"
 
-msgid "Practical courses in clinical research, bioequivalence and the medical laboratory."
+msgid ""
+"Practical courses in clinical research, bioequivalence and the medical "
+"laboratory."
 msgstr "دورات عملية في البحث الإكلينيكي وتكافؤ التوافر الحيوي والمختبر الطبي."
 
 msgid "Breadcrumb"
@@ -797,8 +799,11 @@ msgstr "عن هذا الدرس"
 msgid "Back to course"
 msgstr "العودة إلى الدورة"
 
-msgid "This lesson is free. Sign in with your email to watch it, no password needed."
-msgstr "هذا الدرس مجاني. سجّل الدخول ببريدك الإلكتروني لمشاهدته، دون كلمة مرور."
+msgid ""
+"This lesson is free. Sign in with your email to watch it, no password "
+"needed."
+msgstr ""
+"هذا الدرس مجاني. سجّل الدخول ببريدك الإلكتروني لمشاهدته، دون كلمة مرور."
 
 msgid "Sign in with email"
 msgstr "تسجيل الدخول بالبريد الإلكتروني"
@@ -830,7 +835,9 @@ msgstr "لا حاجة لكلمة مرور. نرسل لك رابطًا يعمل �
 msgid "Latest courses"
 msgstr "أحدث الدورات"
 
-msgid "Browse courses in clinical research, bioequivalence and the medical laboratory."
+msgid ""
+"Browse courses in clinical research, bioequivalence and the medical "
+"laboratory."
 msgstr "تصفّح دورات في البحث الإكلينيكي وتكافؤ التوافر الحيوي والمختبر الطبي."
 
 msgid "Browse courses"
@@ -896,17 +903,28 @@ msgstr "طريقة الوصول"
 msgid "Lessons"
 msgstr "الدروس"
 
-msgid "Image and video uploads are switched off until the Cloudinary keys are added to the .env file. You can still save text and settings."
-msgstr "رفع الصور والفيديو متوقف حتى تضيف مفاتيح Cloudinary إلى ملف ‎.env‎. لا يزال بإمكانك حفظ النصوص والإعدادات."
+msgid ""
+"Image and video uploads are switched off until the Cloudinary keys are added"
+" to the .env file. You can still save text and settings."
+msgstr ""
+"رفع الصور والفيديو متوقف حتى تضيف مفاتيح Cloudinary إلى ملف ‎.env‎. لا يزال "
+"بإمكانك حفظ النصوص والإعدادات."
 
-msgid "Only lessons set to Published appear on the site. Tick Delete to remove a lesson."
+msgid ""
+"Only lessons set to Published appear on the site. Tick Delete to remove a "
+"lesson."
 msgstr "تظهر في الموقع الدروس المنشورة فقط. حدّد «حذف» لإزالة درس."
 
-msgid "Need more than one new lesson? Save, then a fresh empty lesson form appears below."
+msgid ""
+"Need more than one new lesson? Save, then a fresh empty lesson form appears "
+"below."
 msgstr "تحتاج أكثر من درس جديد؟ احفظ، ثم يظهر نموذج درس فارغ جديد بالأسفل."
 
-msgid "Deleting a course also deletes its lessons and learner progress. This cannot be undone."
-msgstr "حذف الدورة يحذف دروسها وتقدّم المتعلّمين فيها أيضًا. لا يمكن التراجع عن ذلك."
+msgid ""
+"Deleting a course also deletes its lessons and learner progress. This cannot"
+" be undone."
+msgstr ""
+"حذف الدورة يحذف دروسها وتقدّم المتعلّمين فيها أيضًا. لا يمكن التراجع عن ذلك."
 
 msgid "Delete this course and all its lessons?"
 msgstr "هل تريد حذف هذه الدورة وكل دروسها؟"
@@ -922,3 +940,111 @@ msgstr "الرفع متوقف: أضف مفاتيح CLOUDINARY_* إلى ملف �
 
 msgid "No courses yet. Create your first one."
 msgstr "لا توجد دورات بعد. أنشئ أول دورة."
+
+msgid "Pending review"
+msgstr "بانتظار المراجعة"
+
+msgid "Changes requested"
+msgstr "مطلوب تعديلات"
+
+msgid "Proofreading"
+msgstr "التدقيق اللغوي"
+
+msgid "Submit for review"
+msgstr "إرسال للمراجعة"
+
+msgid "Resubmit for review"
+msgstr "إعادة الإرسال للمراجعة"
+
+msgid "Pass to proofreading"
+msgstr "تمرير إلى التدقيق"
+
+msgid "Request changes"
+msgstr "طلب تعديلات"
+
+msgid "Approve"
+msgstr "اعتماد"
+
+msgid "Send back"
+msgstr "إرجاع"
+
+msgid "Unpublish"
+msgstr "إلغاء النشر"
+
+msgid "Publish now"
+msgstr "نشر الآن"
+
+msgid "You can't make this change."
+msgstr "لا يمكنك إجراء هذا التغيير."
+
+msgid "Write a short note so the author knows what to change."
+msgstr "اكتب ملاحظة قصيرة ليعرف الكاتب ما يجب تعديله."
+
+msgid "Review queue"
+msgstr "قائمة المراجعة"
+
+msgid "Filter by status"
+msgstr "تصفية حسب الحالة"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Search posts"
+msgstr "ابحث في المقالات"
+
+msgid "Author"
+msgstr "الكاتب"
+
+msgid "Updated"
+msgstr "آخر تحديث"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Nothing here yet."
+msgstr "لا يوجد شيء بعد."
+
+msgid "No posts match."
+msgstr "لا توجد مقالات مطابقة."
+
+msgid "Back to the queue"
+msgstr "العودة إلى القائمة"
+
+msgid "No content yet."
+msgstr "لا يوجد محتوى بعد."
+
+msgid "No sources listed."
+msgstr "لا توجد مصادر."
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Note (required when asking for changes)"
+msgstr "ملاحظة (مطلوبة عند طلب التعديلات)"
+
+msgid "Publish this post?"
+msgstr "هل تريد نشر هذا المقال؟"
+
+msgid "Unpublish this post?"
+msgstr "هل تريد إلغاء نشر هذا المقال؟"
+
+msgid "Nothing for you to do at this stage."
+msgstr "لا يوجد إجراء مطلوب منك في هذه المرحلة."
+
+msgid "Edit the text"
+msgstr "تعديل النص"
+
+msgid "History"
+msgstr "السجل"
+
+msgid "No changes yet."
+msgstr "لا توجد تغييرات بعد."
+
+msgid "Open review and history"
+msgstr "فتح المراجعة والسجل"
+
+msgid "Unknown status."
+msgstr "حالة غير معروفة."
+
+msgid "Moved to %(status)s."
+msgstr "تم النقل إلى: %(status)s."

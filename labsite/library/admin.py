@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, LabTest, Post, PostBlock, Reference, Sponsor, Tag
+from .models import Category, LabTest, Post, PostBlock, PostEvent, Reference, Sponsor, Tag
 
 
 class BlockInline(admin.StackedInline):
@@ -44,3 +44,20 @@ class SponsorAdmin(admin.ModelAdmin):
     list_display = ("name", "is_active", "starts_on", "ends_on", "impressions", "clicks", "ctr")
     list_filter = ("is_active",)
     readonly_fields = ("impressions", "clicks")
+
+
+@admin.register(PostEvent)
+class PostEventAdmin(admin.ModelAdmin):
+    """The history is a record: it can be read, never changed or deleted here."""
+
+    list_display = ("post", "from_status", "to_status", "user", "created_at")
+    list_filter = ("to_status",)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

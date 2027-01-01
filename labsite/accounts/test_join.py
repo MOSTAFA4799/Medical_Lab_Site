@@ -54,12 +54,20 @@ class WriterTests(TestCase):
         self.assertEqual([b.block_type for b in post.blocks.all()], ["heading", "paragraph", "list"])
         self.assertEqual(post.references.get().year, 2020)
 
-    def test_with_permission_publishes(self):
+    def test_legacy_publish_permission_no_longer_publishes(self):
         from django.contrib.auth.models import Permission
 
         self.user.user_permissions.add(Permission.objects.get(codename="publish_post"))
         self.client.post(reverse("writer:new"), {**ARTICLE, "action": "publish"})
-        self.assertEqual(Post.objects.get().status, Post.Status.PUBLISHED)
+        self.assertEqual(Post.objects.get().status, Post.Status.REVIEW)
+
+    def test_administrator_publishes(self):
+        self.user.is_superuser = self.user.is_staff = True
+        self.user.save()
+        self.client.post(reverse("writer:new"), {**ARTICLE, "action": "publish"})
+        post = Post.objects.get()
+        self.assertEqual(post.status, Post.Status.PUBLISHED)
+        self.assertIsNotNone(post.published_at)
 
     def test_sources_are_required_and_others_posts_are_hidden(self):
         self.client.post(reverse("writer:new"), {**ARTICLE, "sources": "no separator"})

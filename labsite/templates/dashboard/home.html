@@ -1,14 +1,29 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{% trans "Review queue" %} · {{ SITE_NAME }}{% endblock %}
 {% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-6xl px-4 py-10">
-  <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-bold text-ink">{% trans "Dashboard" %}</h1>
-    <div class="flex flex-wrap gap-3"><a href="{% url 'dashboard:kpis' %}" class="rounded border border-brand px-4 py-2 text-brand">{% trans "KPIs" %}</a><a href="{% url 'dashboard:test_list' %}" class="rounded border border-brand px-4 py-2 text-brand">{% trans "Lab tests" %}</a><a href="{% url 'dashboard:course_list' %}" class="rounded border border-brand px-4 py-2 text-brand">{% trans "Courses" %}</a><a href="{% url 'dashboard:post_new' %}" class="rounded bg-teal px-4 py-2 text-white">{% trans "New post" %}</a></div></div>
-  <div class="overflow-x-auto"><table class="mt-6 w-full bg-raised text-sm border border-line">
-    <thead><tr class="text-start"><th class="p-3 text-start">{% trans "Title" %}</th><th class="p-3 text-start">{% trans "Type" %}</th><th class="p-3 text-start">{% trans "Status" %}</th><th class="p-3"></th></tr></thead>
-    <tbody>{% for p in posts %}<tr class="border-t border-line"><td class="p-3">{{ p.title|default:p.slug }}</td><td class="p-3">{{ p.get_kind_display }}</td><td class="p-3">{{ p.get_status_display }}</td>
-      <td class="p-3 text-end"><a class="text-brand underline" href="{% url 'dashboard:post_edit' p.pk %}">{% trans "Edit" %}</a></td></tr>
-    {% empty %}<tr><td colspan="4" class="p-6 text-muted">{% trans "No posts yet. Create your first one." %}</td></tr>{% endfor %}</tbody>
+  <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-bold text-ink">{% trans "Review queue" %}</h1>
+    <div class="flex flex-wrap gap-3">
+      {% if user.is_staff or user.is_superuser %}<a href="{% url 'dashboard:kpis' %}" class="rounded border border-brand px-4 py-2 text-brand">{% trans "KPIs" %}</a><a href="{% url 'dashboard:test_list' %}" class="rounded border border-brand px-4 py-2 text-brand">{% trans "Lab tests" %}</a><a href="{% url 'dashboard:course_list' %}" class="rounded border border-brand px-4 py-2 text-brand">{% trans "Courses" %}</a>{% endif %}
+      {% if can_create %}<a href="{% url 'dashboard:post_new' %}" class="rounded bg-teal px-4 py-2 text-white">{% trans "New post" %}</a>{% endif %}</div></div>
+
+  <div class="mt-6 flex flex-wrap items-center gap-2" data-queue-filters role="group" aria-label="{% trans 'Filter by status' %}">
+    <button type="button" class="queue-chip" data-stage="" aria-pressed="true">{% trans "All" %}</button>
+    {% for value, label, n in stages %}<button type="button" class="queue-chip" data-stage="{{ value }}" aria-pressed="false">{{ label }} <span class="queue-count">{{ n }}</span></button>{% endfor %}
+    <label class="ms-auto"><span class="sr-only">{% trans "Search posts" %}</span><input type="search" data-queue-search placeholder="{% trans 'Search posts' %}" class="rounded border border-line bg-raised px-3 py-2 text-sm"></label>
+  </div>
+
+  <div class="overflow-x-auto"><table class="mt-4 w-full bg-raised text-sm border border-line" data-queue>
+    <thead><tr class="text-start"><th class="p-3 text-start">{% trans "Title" %}</th><th class="p-3 text-start">{% trans "Author" %}</th><th class="p-3 text-start">{% trans "Status" %}</th><th class="p-3 text-start">{% trans "Updated" %}</th><th class="p-3"></th></tr></thead>
+    <tbody>{% for p in posts %}<tr class="border-t border-line" data-status="{{ p.status }}" data-text="{{ p.title|default:p.slug|lower }} {{ p.author.first_name|lower }} {{ p.author.user_name|lower }}">
+      <td class="p-3 font-medium">{{ p.title|default:p.slug }}</td><td class="p-3">{{ p.author.first_name|default:p.author.user_name }}</td>
+      <td class="p-3"><span class="badge {% if p.status == 'pub' %}badge-ok{% elif p.status == 'chg' %}badge-warn{% elif p.status == 'draft' %}badge-muted{% endif %}">{{ p.get_status_display }}</span></td>
+      <td class="p-3 text-muted">{{ p.updated_at|date:"Y-m-d H:i" }}</td>
+      <td class="p-3 text-end"><a class="text-brand underline" href="{% url 'dashboard:post_review' p.pk %}">{% trans "Open" %}</a></td></tr>
+    {% empty %}<tr><td colspan="5" class="p-6 text-muted">{% trans "Nothing here yet." %}</td></tr>{% endfor %}</tbody>
   </table></div>
+  <p class="mt-3 hidden text-sm text-muted" data-queue-empty>{% trans "No posts match." %}</p>
 </div>
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/queue-filter.js' %}" defer></script>{% endblock %}

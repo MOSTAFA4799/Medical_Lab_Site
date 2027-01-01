@@ -3,6 +3,7 @@
 {% block content %}
 <div class="mx-auto max-w-4xl px-4 py-10">
   <h1 class="text-3xl font-bold text-ink">{% if post %}{% trans "Edit post" %}{% else %}{% trans "New post" %}{% endif %}</h1>
+  {% if post %}<p class="mt-2 text-sm text-muted">{{ post.get_status_display }} · <a class="text-brand underline" href="{% url 'dashboard:post_review' post.pk %}">{% trans "Open review and history" %}</a></p>{% endif %}
   <form method="post" enctype="multipart/form-data" class="mt-6 space-y-8 [&_input:not([type=checkbox])]:w-full [&_input:not([type=checkbox])]:rounded [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-line [&_input:not([type=checkbox])]:px-3 [&_input:not([type=checkbox])]:py-2 [&_textarea]:w-full [&_textarea]:rounded [&_textarea]:border [&_textarea]:border-line [&_textarea]:p-2 [&_select]:w-full [&_select]:rounded [&_select]:border [&_select]:border-line [&_select]:p-2">{% csrf_token %}
     {{ form.non_field_errors }}
     <section class="grid gap-4 sm:grid-cols-2">{% for f in form %}<div><label for="{{ f.id_for_label }}" class="block text-sm font-medium">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</section>

@@ -67,6 +67,10 @@
   .field input:not([type=checkbox]), .field textarea, .field select { @apply w-full min-h-11 rounded-md border border-line-strong bg-raised px-3 py-2 text-ink; }
   .field input[type=checkbox] { @apply me-2 h-4 w-4 accent-[var(--teal)]; }
   .errorlist { @apply mt-1 text-sm text-danger; }
+  .queue-chip { @apply inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-raised px-3 py-1 text-sm font-medium transition-colors hover:border-brand; }
+  .queue-chip[aria-pressed="true"] { @apply border-brand bg-tint text-brand; }
+  .queue-count { @apply rounded-full bg-sunken px-2 text-xs text-muted; }
+  textarea.needs-note { @apply border-danger ring-2 ring-danger/30; }
   .badge { @apply inline-flex items-center gap-1 rounded-full bg-tint px-2.5 py-0.5 text-xs font-semibold text-brand; }
   .badge-ok { @apply bg-ok-bg text-ok; }
   .badge-warn { @apply bg-warn-bg text-warn; }
