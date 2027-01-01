@@ -12,6 +12,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from . import workflow
 from .models import Category, Post, PostBlock, Reference
 
 TEXT_BLOCKS = {PostBlock.Type.HEADING, PostBlock.Type.PARAGRAPH, PostBlock.Type.LIST}
@@ -80,7 +81,7 @@ class ArticleForm(forms.Form):
 
 def _editable(post):
     """Writers edit unpublished posts made of plain text blocks and simple sources, so nothing added by staff is lost."""
-    return (post.status != Post.Status.PUBLISHED
+    return (post.status in (Post.Status.DRAFT, Post.Status.CHANGES)
             and all(b.block_type in TEXT_BLOCKS for b in post.blocks.all())
             and not any(r.doi or r.journal for r in post.references.all()))
 
@@ -108,8 +109,8 @@ def edit(request, pk=None):
     post = get_object_or_404(Post, pk=pk, author=request.user) if pk else None
     if post and not _editable(post):
         return render(request, "403.html", status=403)
-    # Only admins grant this permission (on the user or a group, in the admin).
-    can_publish = request.user.has_perm("library.publish_post")
+    # Only an administrator publishes. Everyone else sends posts into the review workflow.
+    can_publish = request.user.is_superuser
     form = ArticleForm(request.POST or None, initial=_initial(post) if post else {"language": request.LANGUAGE_CODE})
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
@@ -120,12 +121,6 @@ def edit(request, pk=None):
             post.title_en = post.title_ar = post.summary_en = post.summary_ar = ""
             setattr(post, f"title_{lang}", data["title"])
             setattr(post, f"summary_{lang}", data["summary"])
-            if action == "publish" and can_publish:
-                post.status, post.published_at = Post.Status.PUBLISHED, timezone.now()
-            elif action in ("review", "publish"):
-                post.status, post.published_at = Post.Status.REVIEW, None
-            else:
-                post.status, post.published_at = Post.Status.DRAFT, None
             post.save()
             post.categories.set(data["categories"])
             post.blocks.all().delete()  # rebuilt from the text box; only text blocks reach this point
@@ -134,10 +129,15 @@ def edit(request, pk=None):
                 for i, (kind, text) in enumerate(parse_body(data["body"])))
             post.references.all().delete()
             Reference.objects.bulk_create(Reference(post=post, order=i, **ref) for i, ref in enumerate(data["sources"]))
+            if action == "publish" and can_publish:
+                post = workflow.transition(post, Post.Status.PUBLISHED, request.user)
+            elif action in ("review", "publish"):
+                post = workflow.transition(post, Post.Status.REVIEW, request.user)
         messages.success(request, {
             Post.Status.PUBLISHED: _("Published."),
             Post.Status.REVIEW: _("Sent for review."),
             Post.Status.DRAFT: _("Draft saved."),
+            Post.Status.CHANGES: _("Draft saved."),
         }[post.status])
         return redirect("writer:home")
     return render(request, "writer/form.html", {"form": form, "post": post, "can_publish": can_publish})

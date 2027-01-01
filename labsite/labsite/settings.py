@@ -99,6 +99,7 @@ AXES_COOLOFF_TIME = 1  # hours
 AXES_LOCKOUT_PARAMETERS = ["ip_address", "username"]
 OTP_TOTP_ISSUER = "MS Lab"
 REQUIRE_STAFF_2FA = env.bool("REQUIRE_STAFF_2FA", default=True)  # staff must use an authenticator app
+ALLOW_ADMIN_SELF_APPROVAL = env.bool("ALLOW_ADMIN_SELF_APPROVAL", default=True)  # a lone administrator can approve and publish their own posts; every move is logged
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "accounts:after_login"
 LOGOUT_REDIRECT_URL = "/"
